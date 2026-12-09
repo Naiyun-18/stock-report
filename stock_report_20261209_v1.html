@@ -1,0 +1,3026 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>收盘分析报告 2026-12-09（周三）</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --text: #1a1a2e;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --green: #10b981;
+    --red: #ef4444;
+    --yellow: #f59e0b;
+    --blue: #3b82f6;
+    --orange: #f97316;
+    --radius: 12px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 24px 16px;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+
+  .header {
+    text-align: center;
+    padding: 32px 20px 24px;
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    border-radius: var(--radius);
+    color: #fff;
+    margin-bottom: 24px;
+  }
+  .header h1 { font-size: 24px; font-weight: 700; letter-spacing: 0.5px; }
+  .header p { font-size: 14px; opacity: 0.7; margin-top: 6px; }
+  .header .meta { display: flex; justify-content: center; gap: 24px; margin-top: 14px; font-size: 13px; opacity: 0.65; flex-wrap: wrap; }
+
+  .header .tech-link {
+    display: inline-block; margin-top: 16px; padding: 10px 20px;
+    border-radius: 8px; background: rgba(59,130,246,0.25); color: #fff;
+    text-decoration: none; font-size: 14px; font-weight: 700; letter-spacing: 0.3px;
+    border: 1px solid rgba(255,255,255,0.4); transition: all .2s;
+  }
+  .header .tech-link:hover { background: rgba(59,130,246,0.45); transform: translateY(-1px); }
+
+  .filter-bar {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .filter-btn {
+    padding: 4px 12px; border-radius: 20px; border: 1px solid var(--border);
+    background: var(--card); font-size: 12px; cursor: pointer;
+    transition: all 0.2s; color: var(--muted); white-space: nowrap;
+  }
+  .filter-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .filter-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+  .filter-bar2 { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  .filter-btn-sm {
+    padding: 4px 12px; border-radius: 6px; border: 1px solid #d1d5db;
+    background: #f3f4f6; font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: all 0.2s; color: #374151; white-space: nowrap;
+  }
+  .filter-btn-sm:hover { border-color: var(--blue); color: var(--blue); background: #eff6ff; }
+  .filter-btn-sm.active { background: #1e293b; color: #fff; border-color: #1e293b; }
+
+  .card { display: block; }
+  .card.hidden, .hr-sep.hidden { display: none !important; }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+
+  .card-header {
+    display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;
+  }
+  .stock-name { font-size: 18px; font-weight: 700; }
+  .stock-code { font-size: 13px; color: var(--muted); font-weight: 400; }
+  .stock-tag {
+    display: inline-block; font-size: 12px; padding: 2px 10px; border-radius: 12px; font-weight: 600;
+  }
+  .tag-long { background: #dbeafe; color: #1d4ed8; }
+
+  .price-row {
+    display: flex; gap: 16px; flex-wrap: wrap; padding: 14px 0; border-bottom: 1px solid var(--border); margin-bottom: 14px;
+  }
+  .price-item { text-align: center; min-width: 80px; }
+  .price-item .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .price-item .value { font-size: 18px; font-weight: 700; margin-top: 2px; }
+  .price-item .value.up { color: var(--red); }
+  .price-item .value.down { color: var(--green); }
+
+  .section-title {
+    font-size: 14px; font-weight: 600; color: var(--muted); margin: 14px 0 8px; display: flex; align-items: center; gap: 6px;
+  }
+  .section-title .icon { font-size: 16px; }
+
+  .data-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin-bottom: 10px;
+  }
+  .data-item {
+    background: #f8f9fb; border-radius: 8px; padding: 8px 12px;
+  }
+  .data-item .label { font-size: 11px; color: var(--muted); }
+  .data-item .value { font-size: 14px; font-weight: 600; margin-top: 1px; }
+
+  .sig { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+  .sig-r { background: var(--red); }
+  .sig-y { background: var(--yellow); }
+  .sig-g { background: var(--green); }
+
+  .dir { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+  .dir-up { background: #d1fae5; color: #047857; }
+  .dir-mid { background: #fef3c7; color: #b45309; }
+  .dir-down { background: #fee2e2; color: #b91c1c; }
+  .dir-hold { background: #dbeafe; color: #1d4ed8; }
+
+  .summary-table {
+    width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px;
+  }
+  .summary-table th {
+    background: #f1f5f9; padding: 10px 8px; text-align: left; font-weight: 600; font-size: 13px; color: var(--muted); white-space: nowrap;
+  }
+  .summary-table td { padding: 10px 8px; border-bottom: 1px solid var(--border); }
+  .summary-table tr:last-child td { border-bottom: none; }
+  .summary-table .tl { font-weight: 600; }
+
+  .flow-bar { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+  .flow-bar .bar { height: 8px; border-radius: 4px; transition: width 0.6s ease; }
+  .flow-bar .bar.g { background: var(--green); }
+  .flow-bar .bar.r { background: var(--red); }
+  .flow-bar .lbl { font-size: 11px; color: var(--muted); min-width: 60px; }
+
+  .judge-box {
+    background: #f8fafc; border-radius: 8px; padding: 14px; margin-top: 10px; border-left: 3px solid var(--blue);
+  }
+  .judge-box.g { border-left-color: var(--green); }
+  .judge-box.r { border-left-color: var(--red); }
+  .judge-box p { font-size: 13px; line-height: 1.7; }
+  .judge-box p strong, .judge-box p span, .judge-box p b, .judge-box p em { font-size: 13px; }
+  .judge-box p *, .judge-box p *:before, .judge-box p *:after { font-size: 13px !important; box-sizing: border-box; }
+
+  .kuailan-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin-bottom: 12px;
+  }
+  .kuailan-item {
+    background: #f8f9fb; border-radius: 8px; padding: 10px 14px; font-size: 13px; line-height: 1.6;
+  }
+  .kuailan-item strong { font-weight: 600; }
+  .kuailan-ma { grid-column: 1 / -1; }
+
+  .table-wrap { overflow-x: auto; margin-top: 8px; }
+  .detail-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .detail-table th {
+    background: #f1f5f9; padding: 8px 10px; text-align: left; font-weight: 600; font-size: 12px; color: var(--muted);
+  }
+  .detail-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  .detail-table tr:last-child td { border-bottom: none; }
+
+  .checklist { list-style: none; padding: 0; font-size: 13px; }
+  .checklist li { padding: 4px 0; line-height: 1.6; }
+
+  .sep { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+  .footer { text-align: center; font-size: 12px; color: var(--muted); padding: 24px 0 8px; }
+
+  .hl-green { color: var(--green); font-weight: 600; }
+  .hl-red { color: var(--red); font-weight: 600; }
+  .hl-yellow { color: var(--yellow); font-weight: 600; }
+  .hl-orange { color: var(--orange); font-weight: 600; }
+  .hl-blue { color: var(--blue); font-weight: 600; }
+
+  @media (max-width: 640px) {
+    body { padding: 12px 8px; }
+    .header { padding: 24px 16px; }
+    .header h1 { font-size: 20px; }
+    .card { padding: 16px; }
+    .data-grid { grid-template-columns: repeat(2, 1fr); }
+    .price-row { gap: 10px; }
+    .summary-table { font-size: 11px; }
+    .summary-table th, .summary-table td { padding: 6px 4px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>📊 收盘分析报告 — 2026-12-09（周三）</h1>
+  <p>作者：小艺 Claw</p>
+  <div class="meta">
+    <span>🕐 数据日期：2026-12-09</span>
+    <span>📌 生成时间：2026-12-09 15:36</span>
+    <span>🏷️ 中长线视角 + 短线技术</span>
+  </div>
+  <a class="tech-link" href="https://naiyun-18.github.io/stock-tech-report/" target="_blank" rel="noopener">📈 查看「股票技术分析报告」→</a>
+  <a class="tech-link" href="https://naiyun-18.github.io/treasury-yield-tracker/" target="_blank" rel="noopener" style="margin-left:10px;">📊 美债利率跟踪报告 →</a>
+  <a class="tech-link" href="https://naiyun-18.github.io/market-sentiment-radar/" target="_blank" rel="noopener" style="margin-left:10px;">📊 市场情绪估值雷达报告 →</a>
+  <a class="tech-link" href="https://naiyun-18.github.io/financial-report/" target="_blank" rel="noopener" style="margin-left:10px;">📚 Financial Reports ｜ 财报分析报告库 →</a>
+</div>
+
+<div class="filter-bar">
+  <button class="filter-btn active" data-filter="all">全部</button>
+  <button class="filter-btn" data-filter="up">🟢 偏多 / 企稳</button>
+  <button class="filter-btn" data-filter="warn">⚠️ 震荡 / 偏弱</button>
+  <button class="filter-btn" data-filter="down">🔴 弱势</button>
+  <button class="filter-btn" data-filter="summary">📋 走势研判汇总表</button>
+  <button class="filter-btn" data-filter="daily-summary">📄 每日总结</button>
+</div>
+
+<div class="filter-bar2">
+
+  <button class="filter-btn-sm" data-stock="dinglong">鼎龙股份</button>
+
+  <button class="filter-btn-sm" data-stock="lanqi">澜起科技</button>
+
+  <button class="filter-btn-sm" data-stock="zhaoyi">兆易创新</button>
+
+  <button class="filter-btn-sm" data-stock="zhaoyi-h">兆易创新H</button>
+
+  <button class="filter-btn-sm" data-stock="dawei">大为股份</button>
+
+  <button class="filter-btn-sm" data-stock="zhongwei">中微公司</button>
+
+  <button class="filter-btn-sm" data-stock="huayang">华阳国际</button>
+
+  <button class="filter-btn-sm" data-stock="huike">惠科股份</button>
+
+  <button class="filter-btn-sm" data-stock="kema">珂玛科技</button>
+
+  <button class="filter-btn-sm" data-stock="changxin">长鑫科技</button>
+
+</div>
+
+
+<!-- ════════════════ 1️⃣ 鼎龙股份 300054 ════════════════ -->
+<div class="card" data-direction="up" id="dinglong">
+  <div class="card-header">
+    <div>
+      <span class="stock-name">鼎龙股份 <span class="stock-code">300054 · 创业板</span></span>
+      
+      <span class="stock-tag tag-long" style="margin-left:8px;">半导体材料</span>
+      
+    </div>
+    <span class="dir dir-up">📈 +0.19%（低于MA5(65.05)…）</span>
+  </div>
+
+  <div class="section-title"><span class="icon">⚡</span> 快览（行情数据）</div>
+  <div class="kuailan-grid">
+    <div class="kuailan-item"><strong>📊 收盘</strong><br> <span class="hl-red">64.47元 <strong>+0.19%</strong></span> 📈</div>
+    <div class="kuailan-item"><strong>📌 开盘</strong><br> —</div>
+    <div class="kuailan-item"><strong>📈 盘中</strong><br> 收盘64.47 +0.19%上涨，探63.20冲65.26收64.47（量比0.59缩量、成交9.93亿），主力增仓+4.57%+主力资金流向+0.45亿净流入，特大+0.24/大单+0.32亿净流入，散户-21.05流出</div>
+    <div class="kuailan-item"><strong>💥 振幅</strong><br> 3.20%</div>
+    <div class="kuailan-item"><strong>💰 成交额</strong><br> <strong>9.93亿</strong></div>
+    <div class="kuailan-item"><strong>📏 量比</strong><br> <span class="hl-green"><strong>0.59 缩量</strong></span></div>
+    <div class="kuailan-item"><strong>🔄 换手率</strong><br> 2.07%<br><span style="font-size:11px;color:var(--muted);">—</span></div>
+    <div class="kuailan-item kuailan-ma"><strong>📐 均线系统</strong><br> 收64.47 &lt; MA5 65.05 &gt; MA10 63.78 &gt; MA60 62.20 &gt; MA20 60.74 &gt; MA30 60.21<br><span class="hl-red">收盘64.47 +0.19%上涨，探63.20冲65.26收64.47（量比0.59缩量、成交9.93亿），主力增仓+4.57%+主力资金流向+0.45亿净流入，特大+0.24/大单+0.32亿净流入，散户-21.05流出，站上MA10(63.78)/MA60(62.20)/MA20(60.74)/MA30(60.21)，低于MA5(65.05)</span></div>
+    <div class="kuailan-item kuailan-ma"><strong>⚙️ 技术指标（MA5偏离+BOLL）</strong><br> <strong>MA5偏离 <span class="hl-green">-0.90%</span></strong>（收于MA5下方）<br>BOLL 中轨≈MA20 60.74<br><span class="hl-red">盘中冲高65.26后回落收64.47，留上影，盘中下探63.20后回升，留下影，位于MA5下方0.90%。</span></div>
+  </div>
+
+  <div class="section-title"><span class="icon">💰</span> 主力资金</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>维度（Level-2）</th><th>金额</th><th>信号</th><th>解读</th></tr>
+    
+    <tr><td>特大单净买入额</td><td><span class="hl-red"><strong>+0.24亿 ✅</strong></span></td><td><span class="hl-red">✅ 净流入</span></td><td>特大单净买入额净流入0.24亿</td></tr>
+    
+    <tr><td>大单净买入额</td><td><span class="hl-red"><strong>+0.32亿 ✅</strong></span></td><td><span class="hl-red">✅ 净流入</span></td><td>大单净买入额净流入0.32亿</td></tr>
+    
+    <tr><td>主力资金流向</td><td><span class="hl-red"><strong>+0.45亿 ✅</strong></span></td><td><span class="hl-red">✅ 净流入</span></td><td>主力资金流向净流入0.45亿</td></tr>
+    
+    <tr><td>主力增仓占比</td><td><span class="hl-red"><strong>+4.57% ✅</strong></span></td><td><span class="hl-red">✅ 增仓</span></td><td>主力增仓4.57%</td></tr>
+    
+    <tr><td>散户指数</td><td><span class="hl-green"><strong>-21.05</strong></span></td><td><span class="hl-green">🔄 流出</span></td><td>散户流出</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">🔍</span> 资金流向主动/被动逐档拆解</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>档位</th><th>主动买入</th><th>主动卖出</th><th>主动净额</th><th>被动买入</th><th>被动卖出</th><th>被动净额</th><th>单档合计</th><th>意图</th></tr>
+    
+    <tr>
+      <td><strong>特大单</strong></td>
+      <td>+0.82</td>
+      <td>+0.44</td>
+      <td class="hl-red">+0.37</td>
+      <td>+0.70</td>
+      <td>+0.83</td>
+      <td class="hl-green">-0.13</td>
+      <td class="hl-red">+0.24</td>
+      <td style="font-size:12px;">多空平衡，方向不明确</td>
+    </tr>
+    
+    <tr>
+      <td><strong>大单</strong></td>
+      <td>+0.72</td>
+      <td>+0.64</td>
+      <td class="hl-red">+0.08</td>
+      <td>+0.63</td>
+      <td>+0.64</td>
+      <td class="hl-green">-0.01</td>
+      <td class="hl-red">+0.07</td>
+      <td style="font-size:12px;">多空平衡，方向不明确</td>
+    </tr>
+    
+    <tr>
+      <td><strong>中单</strong></td>
+      <td>+1.68</td>
+      <td>+1.60</td>
+      <td class="hl-red">+0.08</td>
+      <td>+1.63</td>
+      <td>+1.60</td>
+      <td class="hl-red">+0.03</td>
+      <td class="hl-red">+0.11</td>
+      <td style="font-size:12px;">多空平衡，方向不明确</td>
+    </tr>
+    
+    <tr>
+      <td><strong>小单</strong></td>
+      <td>+1.96</td>
+      <td>+2.08</td>
+      <td class="hl-green">-0.12</td>
+      <td>+1.80</td>
+      <td>+2.10</td>
+      <td class="hl-green">-0.30</td>
+      <td class="hl-green">-0.42</td>
+      <td style="font-size:12px;">多空平衡，方向不明确</td>
+    </tr>
+    
+  </table>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:4px;">主动净合计: <strong><span class="hl-red">0.41亿</span></strong> | 被动净合计: <strong><span class="hl-green">-0.41亿</span></strong> | 主动买入+被动卖出对冲，有资金主动做多</p>
+
+  <div class="section-title"><span class="icon">🧩</span> 筹码分布</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>指标</th><th>数据</th></tr>
+    
+    <tr><td>主力控盘比例</td><td><strong>28.90%</strong>（中控盘）</td></tr>
+    
+    <tr><td>平均成本</td><td>61.02元</td></tr>
+    
+    <tr><td>集中度90</td><td>14.9（相对集中）</td></tr>
+    
+    <tr><td>70%成本区间</td><td>56.94~69.68（现价64.47位于区间中部）</td></tr>
+    
+    <tr><td>获利比例</td><td>58.4%（套牢41.6%）</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">💳</span> 融资融券</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>指标</th><th>数据</th><th>态度</th></tr>
+    
+    <tr><td>融资余额</td><td>15.98亿</td><td>适度（3.33%）</td></tr>
+    
+    <tr><td>融资余额/流通市值</td><td><span class="hl-green"><strong>3.33%</strong></span></td><td>适度</td></tr>
+    
+    <tr><td>融资净买入</td><td><span class="hl-red">+0.44亿</span></td><td>流入</td></tr>
+    
+    <tr><td>融券余额</td><td>0.29亿</td><td>低</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">🏢</span> 机构吸筹判断</div>
+  <ul class="checklist">
+    
+    <li>📈 <strong>+0.19%上涨</strong>，振幅3.20%，探63.20冲65.26收64.47（缩量，量比0.59）</li>
+    
+    <li>✅ 主力资金流向+0.45亿净流入，主力增仓+4.57%</li>
+    
+    <li>✅ 特大+0.24/大单+0.32亿净买入额口径净流入</li>
+    
+    <li>🔄 散户-21.05流出（散户离场）</li>
+    
+    <li>💰 杠杆3.33%适度，融资+0.44亿流入</li>
+    
+    <li>🏢 股东113,033户(较上期-3.39%集中) | 公告2026-10-28</li>
+    
+    <li>🏦 北向持股7.22%（深股通）</li>
+    
+    <li><strong>解读：</strong>收盘64.47 +0.19%，探63.20冲65.26收64.47（量比0.59、成交9.93亿），主力增仓+4.57%+主力资金流向+0.45亿净流入，特大+0.24/大单+0.32亿，散户-21.05。盘中冲高65.26后回落，留上影、盘中下探63.20后回升，留下影、位于MA5下方0.90%。获利58.4%套牢41.6%。杠杆3.33%适度。现价64.47位于70%成本区间(56.94~69.68)中部，下方支撑63.20(今低)/60.74(MA20)，上方压力65.26(今高)/69.68(70%上沿)。</li>
+    
+  </ul>
+
+  <div class="section-title"><span class="icon">📐</span> 动态估值</div>
+  <ul class="checklist">
+    
+    <li><strong>PE（TTM）：</strong>58.48倍</li>
+    
+    <li><strong>动态PE：</strong>54.20倍</li>
+    
+    <li><strong>PB：</strong>10.49倍</li>
+    
+    <li><strong>机构控盘：</strong>28.90%（中控盘）</li>
+    
+    <li><strong>流通市值：</strong>480.04亿</li>
+    
+    <li><strong>定位：</strong>半导体材料/光刻胶国产替代龙头，盈利高增。</li>
+    
+  </ul>
+
+  <div class="section-title"><span class="icon">🔮</span> 走势研判</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:6px;"><strong>中长线：</strong>半导体材料/光刻胶国产替代龙头，盈利高增。</p>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:10px;"><strong>短线：</strong><span class="hl-red"><strong>+0.19%（主力+0.45亿净流入+增仓+4.57%，散户-21.05）</strong></span> +0.19%，缩量(量比0.59)，收64.47探63.20冲65.26。站上MA10(63.78)/MA60(62.20)/MA20(60.74)/MA30(60.21)，低于MA5(65.05)。杠杆3.33%适度。下方63.20(今低)/60.74(MA20)，上方65.26(今高)/69.68(70%上沿)。</p>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>方向</th><th>价位</th><th>依据</th></tr>
+    
+    <tr><td class="hl-green"><span class="hl-red">支撑位</span></td><td><strong>63.20</strong></td><td>今日低点</td></tr>
+    
+    <tr><td class="hl-green"><span class="hl-red">中支撑</span></td><td>60.74</td><td>MA20</td></tr>
+    
+    <tr><td class="hl-red"><span class="hl-green">压力位</span></td><td><strong>65.26</strong></td><td>今日高点</td></tr>
+    
+    <tr><td class="hl-red"><span class="hl-green">关键压力</span></td><td>69.68</td><td>70%上沿</td></tr>
+    
+  </table>
+  </div>
+  <div class="judge-boxup">
+    <p><strong>核心判断：</strong>📈 <strong>+0.19%（主力+0.45亿净流入+增仓+4.57%，散户-21.05流出，杠杆3.33%适度）</strong>收64.47探63.20冲65.26，缩量(量比0.59)。站上MA10(63.78)/MA60(62.20)/MA20(60.74)/MA30(60.21)，低于MA5(65.05)。下方63.20/60.74支撑，上方65.26/69.68压力。</p>
+  </div>
+</div>
+
+<hr class="sep hr-sep">
+
+
+<!-- ════════════════ 2️⃣ 澜起科技 688008 ════════════════ -->
+<div class="card" data-direction="up" id="lanqi">
+  <div class="card-header">
+    <div>
+      <span class="stock-name">澜起科技 <span class="stock-code">688008 · 科创板</span></span>
+      
+      <span class="stock-tag tag-long" style="margin-left:8px;">内存接口</span>
+      
+    </div>
+    <span class="dir dir-up">📈 +0.90%（低于MA5(146.09)…）</span>
+  </div>
+
+  <div class="section-title"><span class="icon">⚡</span> 快览（行情数据）</div>
+  <div class="kuailan-grid">
+    <div class="kuailan-item"><strong>📊 收盘</strong><br> <span class="hl-red">145.90元 <strong>+0.90%</strong></span> 📈</div>
+    <div class="kuailan-item"><strong>📌 开盘</strong><br> —</div>
+    <div class="kuailan-item"><strong>📈 盘中</strong><br> 收盘145.90 +0.90%上涨，探142.05冲146.91收145.90（量比0.82缩量、成交35.56亿），主力增仓+5.32%+主力资金流向+1.89亿净流入，特大+0.02/大单+0.61亿净流入，散户-80.34流出</div>
+    <div class="kuailan-item"><strong>💥 振幅</strong><br> 3.36%</div>
+    <div class="kuailan-item"><strong>💰 成交额</strong><br> <strong>35.56亿</strong></div>
+    <div class="kuailan-item"><strong>📏 量比</strong><br> <span class="hl-green"><strong>0.82 缩量</strong></span></div>
+    <div class="kuailan-item"><strong>🔄 换手率</strong><br> 2.15%<br><span style="font-size:11px;color:var(--muted);">—</span></div>
+    <div class="kuailan-item kuailan-ma"><strong>📐 均线系统</strong><br> 收145.90 &lt; MA5≈MA10 146.09 &lt; MA30 147.65 &lt; MA60 168.69，高于MA20 142.04<br><span class="hl-red">收盘145.90 +0.90%上涨，探142.05冲146.91收145.90（量比0.82缩量、成交35.56亿），主力增仓+5.32%+主力资金流向+1.89亿净流入，特大+0.02/大单+0.61亿净流入，散户-80.34流出，站上MA20(142.04)，低于MA5(146.09)/MA10(146.09)/MA30(147.65)/MA60(168.69)</span></div>
+    <div class="kuailan-item kuailan-ma"><strong>⚙️ 技术指标（MA5偏离+BOLL）</strong><br> <strong>MA5偏离 <span class="hl-green">-0.13%</span></strong>（收于MA5下方）<br>BOLL 中轨≈MA20 142.04<br><span class="hl-red">盘中下探142.05后回升，留下影，位于MA5下方0.13%。</span></div>
+  </div>
+
+  <div class="section-title"><span class="icon">💰</span> 主力资金</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>维度（Level-2）</th><th>金额</th><th>信号</th><th>解读</th></tr>
+    
+    <tr><td>特大单净买入额</td><td><span class="hl-red"><strong>+0.02亿 ✅</strong></span></td><td><span class="hl-red">✅ 净流入</span></td><td>特大单净买入额净流入0.02亿</td></tr>
+    
+    <tr><td>大单净买入额</td><td><span class="hl-red"><strong>+0.61亿 ✅</strong></span></td><td><span class="hl-red">✅ 净流入</span></td><td>大单净买入额净流入0.61亿</td></tr>
+    
+    <tr><td>主力资金流向</td><td><span class="hl-red"><strong>+1.89亿 ✅</strong></span></td><td><span class="hl-red">✅ 净流入</span></td><td>主力资金流向净流入1.89亿</td></tr>
+    
+    <tr><td>主力增仓占比</td><td><span class="hl-red"><strong>+5.32% ✅</strong></span></td><td><span class="hl-red">✅ 增仓</span></td><td>主力增仓5.32%</td></tr>
+    
+    <tr><td>散户指数</td><td><span class="hl-red"><strong>-80.34</strong></span></td><td><span class="hl-red">🔄 流出</span></td><td>散户流出</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">🔍</span> 资金流向主动/被动逐档拆解</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>档位</th><th>主动买入</th><th>主动卖出</th><th>主动净额</th><th>被动买入</th><th>被动卖出</th><th>被动净额</th><th>单档合计</th><th>意图</th></tr>
+    
+    <tr>
+      <td><strong>特大单</strong></td>
+      <td>+3.78</td>
+      <td>+3.54</td>
+      <td class="hl-red">+0.24</td>
+      <td>+3.11</td>
+      <td>+3.33</td>
+      <td class="hl-green">-0.22</td>
+      <td class="hl-red">+0.02</td>
+      <td style="font-size:12px;">多空平衡，方向不明确</td>
+    </tr>
+    
+    <tr>
+      <td><strong>大单</strong></td>
+      <td>+5.65</td>
+      <td>+4.00</td>
+      <td class="hl-red">+1.65</td>
+      <td>+2.60</td>
+      <td>+3.66</td>
+      <td class="hl-green">-1.06</td>
+      <td class="hl-red">+0.59</td>
+      <td style="font-size:12px;">主动买入为主，进攻意图明显</td>
+    </tr>
+    
+    <tr>
+      <td><strong>中单</strong></td>
+      <td>+4.94</td>
+      <td>+5.66</td>
+      <td class="hl-green">-0.72</td>
+      <td>+5.02</td>
+      <td>+5.78</td>
+      <td class="hl-green">-0.76</td>
+      <td class="hl-green">-1.48</td>
+      <td style="font-size:12px;">主动+被动双卖，坚决出货</td>
+    </tr>
+    
+    <tr>
+      <td><strong>小单</strong></td>
+      <td>+4.28</td>
+      <td>+3.69</td>
+      <td class="hl-red">+0.59</td>
+      <td>+6.17</td>
+      <td>+5.89</td>
+      <td class="hl-red">+0.28</td>
+      <td class="hl-red">+0.87</td>
+      <td style="font-size:12px;">主动买入为主，进攻意图明显</td>
+    </tr>
+    
+  </table>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:4px;">主动净合计: <strong><span class="hl-red">1.76亿</span></strong> | 被动净合计: <strong><span class="hl-green">-1.76亿</span></strong> | 主动买入+被动卖出对冲，有资金主动做多</p>
+
+  <div class="section-title"><span class="icon">🧩</span> 筹码分布</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>指标</th><th>数据</th></tr>
+    
+    <tr><td>主力控盘比例</td><td><strong>42.58%</strong>（中高控盘）</td></tr>
+    
+    <tr><td>平均成本</td><td>143.23元</td></tr>
+    
+    <tr><td>集中度90</td><td>25.1（相对分散）</td></tr>
+    
+    <tr><td>70%成本区间</td><td>135.36~200.22（现价145.90位于区间下部）</td></tr>
+    
+    <tr><td>获利比例</td><td>30.0%（套牢70.0%）</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">💳</span> 融资融券</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>指标</th><th>数据</th><th>态度</th></tr>
+    
+    <tr><td>融资余额</td><td>79.23亿</td><td>偏高（4.74%）</td></tr>
+    
+    <tr><td>融资余额/流通市值</td><td><span class="hl-red"><strong>4.74%</strong></span></td><td>偏高</td></tr>
+    
+    <tr><td>融资净买入</td><td><span class="hl-green">-0.08亿</span></td><td>流出</td></tr>
+    
+    <tr><td>融券余额</td><td>0.39亿</td><td>低</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">🏢</span> 机构吸筹判断</div>
+  <ul class="checklist">
+    
+    <li>📈 <strong>+0.90%上涨</strong>，振幅3.36%，探142.05冲146.91收145.90（缩量，量比0.82）</li>
+    
+    <li>✅ 主力资金流向+1.89亿净流入，主力增仓+5.32%</li>
+    
+    <li>✅ 特大+0.02/大单+0.61亿净买入额口径净流入</li>
+    
+    <li>🔄 散户-80.34流出（散户离场）</li>
+    
+    <li>💰 杠杆4.74%偏高，融资-0.08亿流出</li>
+    
+    <li>🏢 股东202,406户(较上期-22.41%集中) | 公告2026-10-30</li>
+    
+    <li>🏦 北向持股13.63%（沪股通）</li>
+    
+    <li><strong>解读：</strong>收盘145.90 +0.90%，探142.05冲146.91收145.90（量比0.82、成交35.56亿），主力增仓+5.32%+主力资金流向+1.89亿净流入，特大+0.02/大单+0.61亿，散户-80.34。盘中下探142.05后回升，留下影、位于MA5下方0.13%。获利30.0%套牢70.0%。杠杆4.74%偏高。现价145.90位于70%成本区间(135.36~200.22)下部，下方支撑142.05(今低)/135.36(70%下沿)，上方压力146.91(今高)/146.09(MA5)。</li>
+    
+  </ul>
+
+  <div class="section-title"><span class="icon">📐</span> 动态估值</div>
+  <ul class="checklist">
+    
+    <li><strong>PE（TTM）：</strong>46.37倍</li>
+    
+    <li><strong>动态PE：</strong>41.26倍</li>
+    
+    <li><strong>PB：</strong>8.04倍</li>
+    
+    <li><strong>机构控盘：</strong>42.58%（中高控盘）</li>
+    
+    <li><strong>流通市值：</strong>1670.21亿</li>
+    
+    <li><strong>定位：</strong>内存接口芯片龙头，DDR5渗透+AI服务器受益。</li>
+    
+  </ul>
+
+  <div class="section-title"><span class="icon">🔮</span> 走势研判</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:6px;"><strong>中长线：</strong>内存接口芯片龙头，DDR5渗透+AI服务器受益。</p>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:10px;"><strong>短线：</strong><span class="hl-red"><strong>+0.90%（主力+1.89亿净流入+增仓+5.32%，散户-80.34）</strong></span> +0.90%，缩量(量比0.82)，收145.90探142.05冲146.91。站上MA20(142.04)，低于MA5(146.09)/MA10(146.09)/MA30(147.65)/MA60(168.69)。杠杆4.74%偏高。下方142.05(今低)/135.36(70%下沿)，上方146.91(今高)/146.09(MA5)。</p>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>方向</th><th>价位</th><th>依据</th></tr>
+    
+    <tr><td class="hl-green"><span class="hl-red">支撑位</span></td><td><strong>142.05</strong></td><td>今日低点</td></tr>
+    
+    <tr><td class="hl-green"><span class="hl-red">中支撑</span></td><td>135.36</td><td>70%下沿</td></tr>
+    
+    <tr><td class="hl-red"><span class="hl-green">压力位</span></td><td><strong>146.91</strong></td><td>今日高点</td></tr>
+    
+    <tr><td class="hl-red"><span class="hl-green">关键压力</span></td><td>146.09</td><td>MA5</td></tr>
+    
+  </table>
+  </div>
+  <div class="judge-boxup">
+    <p><strong>核心判断：</strong>📈 <strong>+0.90%（主力+1.89亿净流入+增仓+5.32%，散户-80.34流出，杠杆4.74%偏高）</strong>收145.90探142.05冲146.91，缩量(量比0.82)。站上MA20(142.04)，低于MA5(146.09)/MA10(146.09)/MA30(147.65)/MA60(168.69)。下方142.05/135.36支撑，上方146.91/146.09压力。</p>
+  </div>
+</div>
+
+<hr class="sep hr-sep">
+
+
+<!-- ════════════════ 3️⃣ 兆易创新 603986 ════════════════ -->
+<div class="card" data-direction="down" id="zhaoyi">
+  <div class="card-header">
+    <div>
+      <span class="stock-name">兆易创新 <span class="stock-code">603986 · 沪市主板</span></span>
+      
+      <span class="stock-tag tag-long" style="margin-left:8px;">存储芯片</span>
+      
+    </div>
+    <span class="dir dir-down">📉 -1.46%（跌破MA5(227.87)…）</span>
+  </div>
+
+  <div class="section-title"><span class="icon">⚡</span> 快览（行情数据）</div>
+  <div class="kuailan-grid">
+    <div class="kuailan-item"><strong>📊 收盘</strong><br> <span class="hl-green">222.38元 <strong>-1.46%</strong></span> 📉</div>
+    <div class="kuailan-item"><strong>📌 开盘</strong><br> （开221.00）</div>
+    <div class="kuailan-item"><strong>📈 盘中</strong><br> 收盘222.38 -1.46%下跌，探219.68冲226.85收222.38（量比0.55缩量、成交47.72亿），主力增仓-1.62%+主力资金流向-0.77亿净流出，特大-1.67/大单-2.19亿净流出，散户+54.78流入</div>
+    <div class="kuailan-item"><strong>💥 振幅</strong><br> 3.18%</div>
+    <div class="kuailan-item"><strong>💰 成交额</strong><br> <strong>47.72亿</strong></div>
+    <div class="kuailan-item"><strong>📏 量比</strong><br> <span class="hl-green"><strong>0.55 缩量</strong></span></div>
+    <div class="kuailan-item"><strong>🔄 换手率</strong><br> 3.19%<br><span style="font-size:11px;color:var(--muted);">—</span></div>
+    <div class="kuailan-item kuailan-ma"><strong>📐 均线系统</strong><br> 收222.38 &lt; MA20 224.71 &lt; MA5 227.87 &lt; MA10 228.19 &lt; MA30 235.35 &lt; MA60 284.82<br><span class="hl-green">收盘222.38 -1.46%下跌，探219.68冲226.85收222.38（量比0.55缩量、成交47.72亿），主力增仓-1.62%+主力资金流向-0.77亿净流出，特大-1.67/大单-2.19亿净流出，散户+54.78流入，跌破MA20(224.71)/MA5(227.87)/MA10(228.19)/MA30(235.35)/MA60(284.82)，均线空头排列</span></div>
+    <div class="kuailan-item kuailan-ma"><strong>⚙️ 技术指标（MA5偏离+BOLL）</strong><br> <strong>MA5偏离 <span class="hl-green">-2.41%</span></strong>（收于MA5下方）<br>BOLL 中轨≈MA20 224.71<br><span class="hl-green">盘中冲高226.85后回落收222.38，留上影，盘中下探219.68后回升，位于MA5下方2.41%。</span></div>
+  </div>
+
+  <div class="section-title"><span class="icon">💰</span> 主力资金</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>维度（Level-2）</th><th>金额</th><th>信号</th><th>解读</th></tr>
+    
+    <tr><td>特大单净买入额</td><td><span class="hl-green"><strong>-1.67亿 ❌</strong></span></td><td><span class="hl-green">❌ 净流出</span></td><td>特大单净买入额净流出1.67亿</td></tr>
+    
+    <tr><td>大单净买入额</td><td><span class="hl-green"><strong>-2.19亿 ❌</strong></span></td><td><span class="hl-green">❌ 净流出</span></td><td>大单净买入额净流出2.19亿</td></tr>
+    
+    <tr><td>主力资金流向</td><td><span class="hl-green"><strong>-0.77亿 ❌</strong></span></td><td><span class="hl-green">❌ 净流出</span></td><td>主力资金流向净流出0.77亿</td></tr>
+    
+    <tr><td>主力增仓占比</td><td><span class="hl-green"><strong>-1.62% ❌</strong></span></td><td><span class="hl-green">❌ 减仓</span></td><td>主力减仓1.62%</td></tr>
+    
+    <tr><td>散户指数</td><td><span class="hl-red"><strong>+54.78</strong></span></td><td><span class="hl-red">🔄 流入</span></td><td>散户流入</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">🔍</span> 资金流向主动/被动逐档拆解</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>档位</th><th>主动买入</th><th>主动卖出</th><th>主动净额</th><th>被动买入</th><th>被动卖出</th><th>被动净额</th><th>单档合计</th><th>意图</th></tr>
+    
+    <tr>
+      <td><strong>特大单</strong></td>
+      <td>+4.57</td>
+      <td>+5.10</td>
+      <td class="hl-green">-0.53</td>
+      <td>+3.97</td>
+      <td>+5.11</td>
+      <td class="hl-green">-1.14</td>
+      <td class="hl-green">-1.67</td>
+      <td style="font-size:12px;">主动+被动双卖，坚决出货</td>
+    </tr>
+    
+    <tr>
+      <td><strong>大单</strong></td>
+      <td>+4.02</td>
+      <td>+4.27</td>
+      <td class="hl-green">-0.24</td>
+      <td>+3.41</td>
+      <td>+3.69</td>
+      <td class="hl-green">-0.28</td>
+      <td class="hl-green">-0.52</td>
+      <td style="font-size:12px;">多空平衡，方向不明确</td>
+    </tr>
+    
+    <tr>
+      <td><strong>中单</strong></td>
+      <td>+7.56</td>
+      <td>+7.23</td>
+      <td class="hl-red">+0.34</td>
+      <td>+7.31</td>
+      <td>+6.62</td>
+      <td class="hl-red">+0.69</td>
+      <td class="hl-red">+1.03</td>
+      <td style="font-size:12px;">被动承接为主，挂单接盘</td>
+    </tr>
+    
+    <tr>
+      <td><strong>小单</strong></td>
+      <td>+7.65</td>
+      <td>+7.32</td>
+      <td class="hl-red">+0.33</td>
+      <td>+9.22</td>
+      <td>+8.38</td>
+      <td class="hl-red">+0.84</td>
+      <td class="hl-red">+1.16</td>
+      <td style="font-size:12px;">被动承接为主，挂单接盘</td>
+    </tr>
+    
+  </table>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:4px;">主动净合计: <strong><span class="hl-green">-0.10亿</span></strong> | 被动净合计: <strong><span class="hl-red">0.11亿</span></strong> | 主动卖出+被动买入对冲，资金博弈激烈</p>
+
+  <div class="section-title"><span class="icon">🧩</span> 筹码分布</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>指标</th><th>数据</th></tr>
+    
+    <tr><td>主力控盘比例</td><td><strong>38.07%</strong>（中高控盘）</td></tr>
+    
+    <tr><td>平均成本</td><td>228.08元</td></tr>
+    
+    <tr><td>集中度90</td><td>22.5（相对分散）</td></tr>
+    
+    <tr><td>70%成本区间</td><td>214.76~274.82（现价222.38位于区间下部）</td></tr>
+    
+    <tr><td>获利比例</td><td>29.2%（套牢70.9%）</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">💳</span> 融资融券</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>指标</th><th>数据</th><th>态度</th></tr>
+    
+    <tr><td>融资余额</td><td>123.19亿</td><td>极高危（8.26%）</td></tr>
+    
+    <tr><td>融资余额/流通市值</td><td><span class="hl-red"><strong>8.26%</strong></span></td><td>极高危</td></tr>
+    
+    <tr><td>融资净买入</td><td><span class="hl-red">+0.39亿</span></td><td>流入</td></tr>
+    
+    <tr><td>融券余额</td><td>0.31亿</td><td>低</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">🏢</span> 机构吸筹判断</div>
+  <ul class="checklist">
+    
+    <li>📉 <strong>-1.46%下跌</strong>，振幅3.18%，探219.68冲226.85收222.38（缩量，量比0.55）</li>
+    
+    <li>❌ 主力资金流向-0.77亿净流出，主力减仓-1.62%</li>
+    
+    <li>❌ 特大-1.67/大单-2.19亿净买入额口径净流出</li>
+    
+    <li>🔄 散户+54.78流入（散户接盘）</li>
+    
+    <li>💰 杠杆8.26%极高危，融资+0.39亿流入</li>
+    
+    <li>🏢 股东428,827户(较上期+19.03%分散) | 公告2026-10-30</li>
+    
+    <li>🏦 北向持股4.95%（沪股通）</li>
+    
+    <li><strong>解读：</strong>收盘222.38 -1.46%，探219.68冲226.85收222.38（量比0.55、成交47.72亿），主力增仓-1.62%+主力资金流向-0.77亿净流出，特大-1.67/大单-2.19亿，散户+54.78。盘中冲高226.85后回落，留上影、盘中下探219.68后回升。获利29.2%套牢70.9%。杠杆8.26%极高危。现价222.38位于70%成本区间(214.76~274.82)下部，下方支撑219.68(今低)/214.76(70%下沿)，上方压力226.85(今高)/227.87(MA5)。</li>
+    
+  </ul>
+
+  <div class="section-title"><span class="icon">📐</span> 动态估值</div>
+  <ul class="checklist">
+    
+    <li><strong>PE（TTM）：</strong>13.46倍</li>
+    
+    <li><strong>动态PE：</strong>10.61倍</li>
+    
+    <li><strong>PB：</strong>2.04倍</li>
+    
+    <li><strong>机构控盘：</strong>38.07%（中高控盘）</li>
+    
+    <li><strong>流通市值：</strong>1491.54亿</li>
+    
+    <li><strong>定位：</strong>存储+MCU双主线，NOR Flash全球领先。</li>
+    
+  </ul>
+
+  <div class="section-title"><span class="icon">🔮</span> 走势研判</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:6px;"><strong>中长线：</strong>存储+MCU双主线，NOR Flash全球领先。</p>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:10px;"><strong>短线：</strong><span class="hl-green"><strong>-1.46%（主力-0.77亿净流出+减仓-1.62%，散户+54.78）</strong></span> -1.46%，缩量(量比0.55)，收222.38探219.68冲226.85。跌破MA20(224.71)/MA5(227.87)/MA10(228.19)/MA30(235.35)/MA60(284.82)。杠杆8.26%极高危。下方219.68(今低)/214.76(70%下沿)，上方226.85(今高)/227.87(MA5)。</p>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>方向</th><th>价位</th><th>依据</th></tr>
+    
+    <tr><td class="hl-green"><span class="hl-red">支撑位</span></td><td><strong>219.68</strong></td><td>今日低点</td></tr>
+    
+    <tr><td class="hl-green"><span class="hl-red">中支撑</span></td><td>214.76</td><td>70%下沿</td></tr>
+    
+    <tr><td class="hl-red"><span class="hl-green">压力位</span></td><td><strong>226.85</strong></td><td>今日高点</td></tr>
+    
+    <tr><td class="hl-red"><span class="hl-green">关键压力</span></td><td>227.87</td><td>MA5</td></tr>
+    
+  </table>
+  </div>
+  <div class="judge-boxdown">
+    <p><strong>核心判断：</strong>📉 <strong>-1.46%（主力-0.77亿净流出+减仓-1.62%，散户+54.78流入，杠杆8.26%极高危）</strong>收222.38探219.68冲226.85，缩量(量比0.55)。跌破MA20(224.71)/MA5(227.87)/MA10(228.19)/MA30(235.35)/MA60(284.82)，均线空头排列。下方219.68/214.76支撑，上方226.85/227.87压力。</p>
+  </div>
+</div>
+
+<hr class="sep hr-sep">
+
+
+<!-- ════════════════ 4️⃣ 兆易创新H 3986 ════════════════ -->
+<div class="card" data-direction="down" id="zhaoyi-h">
+  <div class="card-header">
+    <div>
+      <span class="stock-name">兆易创新H <span class="stock-code">3986.HK · 港股</span></span>
+      
+      <span class="stock-tag tag-long" style="margin-left:8px;">存储芯片</span>
+      
+    </div>
+    <span class="dir dir-down">📉 -2.84%（跌破MA5(14.79)…）</span>
+  </div>
+
+  <div class="section-title"><span class="icon">⚡</span> 快览（行情数据）</div>
+  <div class="kuailan-grid">
+    <div class="kuailan-item"><strong>📊 收盘</strong><br> <span class="hl-green">14.35元 <strong>-2.84%</strong></span> 📉</div>
+    <div class="kuailan-item"><strong>📌 开盘</strong><br> —</div>
+    <div class="kuailan-item"><strong>📈 盘中</strong><br> 港股收盘14.35 -2.84%下跌，探14.09冲14.90收14.35（量比0.56缩量、成交0.90亿），主力口径参考A股：主力资金流向-0.77亿净流出、主力减仓-1.62%，散户+54.78流入</div>
+    <div class="kuailan-item"><strong>💥 振幅</strong><br> 5.48%</div>
+    <div class="kuailan-item"><strong>💰 成交额</strong><br> <strong>0.90亿</strong></div>
+    <div class="kuailan-item"><strong>📏 量比</strong><br> <span class="hl-green"><strong>0.56 缩量</strong></span></div>
+    <div class="kuailan-item"><strong>🔄 换手率</strong><br> 3.09%<br><span style="font-size:11px;color:var(--muted);">—</span></div>
+    <div class="kuailan-item kuailan-ma"><strong>📐 均线系统</strong><br> 收14.35 &lt; MA5 14.79 &lt; MA10 14.86 &lt; MA20 15.43 &lt; MA30 17.36 &lt; MA60 20.62<br><span class="hl-green">港股收盘14.35 -2.84%下跌，探14.09冲14.90收14.35（量比0.56缩量、成交0.90亿），跌破MA5(14.79)/MA10(14.86)/MA20(15.43)/MA30(17.36)/MA60(20.62)，均线空头排列</span></div>
+    <div class="kuailan-item kuailan-ma"><strong>⚙️ 技术指标（MA5偏离+BOLL）</strong><br> <strong>MA5偏离 <span class="hl-green">-3.00%</span></strong>（收于MA5下方）<br>BOLL 中轨≈MA20 15.43<br><span class="hl-green">盘中冲高14.90后回落收14.35，留上影，盘中下探14.09后回升，位于MA5下方3.00%。</span></div>
+  </div>
+
+  <div class="section-title"><span class="icon">💰</span> 主力资金</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>维度（Level-2）</th><th>金额</th><th>信号</th><th>解读</th></tr>
+    
+    <tr><td>特大单净买入额</td><td><span class="hl-green"><strong>-1.67亿 ❌</strong></span></td><td><span class="hl-green">❌ 净流出</span></td><td>特大单净买入额净流出1.67亿（A股口径）</td></tr>
+    
+    <tr><td>大单净买入额</td><td><span class="hl-green"><strong>-2.19亿 ❌</strong></span></td><td><span class="hl-green">❌ 净流出</span></td><td>大单净买入额净流出2.19亿（A股口径）</td></tr>
+    
+    <tr><td>主力资金流向</td><td><span class="hl-green"><strong>-0.77亿 ❌</strong></span></td><td><span class="hl-green">❌ 净流出</span></td><td>主力资金流向净流出0.77亿（A股口径）</td></tr>
+    
+    <tr><td>主力增仓占比</td><td><span class="hl-green"><strong>-1.62% ❌</strong></span></td><td><span class="hl-green">❌ 减仓</span></td><td>主力减仓1.62%（A股口径）</td></tr>
+    
+    <tr><td>散户指数</td><td><span class="hl-red"><strong>+54.78</strong></span></td><td><span class="hl-red">🔄 流入</span></td><td>散户流入（A股口径）</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">🔍</span> 资金流向主动/被动逐档拆解</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>档位</th><th>主动买入</th><th>主动卖出</th><th>主动净额</th><th>被动买入</th><th>被动卖出</th><th>被动净额</th><th>单档合计</th><th>意图</th></tr>
+    
+    <tr>
+      <td><strong>特大单</strong></td>
+      <td>+4.57</td>
+      <td>+5.10</td>
+      <td class="hl-green">-0.53</td>
+      <td>+3.97</td>
+      <td>+5.11</td>
+      <td class="hl-green">-1.14</td>
+      <td class="hl-green">-1.67</td>
+      <td style="font-size:12px;">主动+被动双卖，坚决出货</td>
+    </tr>
+    
+    <tr>
+      <td><strong>大单</strong></td>
+      <td>+4.02</td>
+      <td>+4.27</td>
+      <td class="hl-green">-0.24</td>
+      <td>+3.41</td>
+      <td>+3.69</td>
+      <td class="hl-green">-0.28</td>
+      <td class="hl-green">-0.52</td>
+      <td style="font-size:12px;">多空平衡，方向不明确</td>
+    </tr>
+    
+    <tr>
+      <td><strong>中单</strong></td>
+      <td>+7.56</td>
+      <td>+7.23</td>
+      <td class="hl-red">+0.34</td>
+      <td>+7.31</td>
+      <td>+6.62</td>
+      <td class="hl-red">+0.69</td>
+      <td class="hl-red">+1.03</td>
+      <td style="font-size:12px;">被动承接为主，挂单接盘</td>
+    </tr>
+    
+    <tr>
+      <td><strong>小单</strong></td>
+      <td>+7.65</td>
+      <td>+7.32</td>
+      <td class="hl-red">+0.33</td>
+      <td>+9.22</td>
+      <td>+8.38</td>
+      <td class="hl-red">+0.84</td>
+      <td class="hl-red">+1.16</td>
+      <td style="font-size:12px;">被动承接为主，挂单接盘</td>
+    </tr>
+    
+  </table>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:4px;">主动净合计: <strong><span class="hl-green">-0.10亿</span></strong> | 被动净合计: <strong><span class="hl-red">0.11亿</span></strong> | 主动卖出+被动买入对冲，资金博弈激烈</p>
+
+  <div class="section-title"><span class="icon">🧩</span> 筹码分布</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>指标</th><th>数据</th></tr>
+    
+    <tr><td>主力控盘比例</td><td><strong>38.07%</strong>（中高控盘，A股口径）</td></tr>
+    
+    <tr><td>平均成本</td><td>228.08元（A股）</td></tr>
+    
+    <tr><td>集中度90</td><td>22.5（相对分散）</td></tr>
+    
+    <tr><td>70%成本区间</td><td>214.76~274.82（A股口径）</td></tr>
+    
+    <tr><td>获利比例</td><td>29.2%（套牢70.9%，A股口径）</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">💳</span> 融资融券</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>指标</th><th>数据</th><th>态度</th></tr>
+    
+    <tr><td>融资余额</td><td>123.19亿</td><td>A股口径（8.26%）</td></tr>
+    
+    <tr><td>融资余额/流通市值</td><td><span class="hl-red"><strong>8.26%</strong></span></td><td>A股口径</td></tr>
+    
+    <tr><td>融资净买入</td><td><span class="hl-red">+0.39亿</span></td><td>A股口径</td></tr>
+    
+    <tr><td>融券余额</td><td>0.31亿</td><td>A股口径</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">🏢</span> 机构吸筹判断</div>
+  <ul class="checklist">
+    
+    <li>📉 <strong>-2.84%下跌</strong>，振幅5.48%，探14.09冲14.90收14.35（缩量，量比0.56）</li>
+    
+    <li>❌ 主力资金流向-0.77亿净流出，主力减仓-1.62%（参考A股）</li>
+    
+    <li>❌ 特大-1.67/大单-2.19亿净买入额口径净流出（参考A股）</li>
+    
+    <li>🔄 散户+54.78流入（参考A股）</li>
+    
+    <li>💰 A股杠杆8.26%极高危，融资+0.39亿流入</li>
+    
+    <li>🏢 A股股东428,827户(较上期+19.03%分散) | 公告2026-10-30</li>
+    
+    <li>🏦 A股北向持股4.95%（沪股通）</li>
+    
+    <li><strong>解读：</strong>港股收盘14.35 -2.84%，探14.09冲14.90收14.35（量比0.56、成交0.90亿）。盘中冲高14.90后回落，留上影、盘中下探14.09后回升。H股跌破全部均线，A/H同步走弱。下方支撑14.09(今低)/13.60(测算支撑)，上方压力14.90(今高)/14.79(MA5)。</li>
+    
+  </ul>
+
+  <div class="section-title"><span class="icon">📐</span> 动态估值</div>
+  <ul class="checklist">
+    
+    <li><strong>PE（TTM）：</strong>13.46倍（A股口径）</li>
+    
+    <li><strong>动态PE：</strong>10.61倍（A股口径）</li>
+    
+    <li><strong>PB：</strong>2.04倍（A股口径）</li>
+    
+    <li><strong>机构控盘：</strong>38.07%（中高控盘，A股口径）</li>
+    
+    <li><strong>流通市值：</strong>28.88亿（H股）</li>
+    
+    <li><strong>定位：</strong>港股H股，行情参考A股走势。</li>
+    
+  </ul>
+
+  <div class="section-title"><span class="icon">🔮</span> 走势研判</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:6px;"><strong>中长线：</strong>港股H股，行情参考A股走势。</p>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:10px;"><strong>短线：</strong><span class="hl-green"><strong>-2.84%（H股跟跌，主力-0.77亿净流出+减仓-1.62%，参考A股）</strong></span> -2.84%，缩量(量比0.56)，收14.35探14.09冲14.90。跌破MA5(14.79)/MA10(14.86)/MA20(15.43)/MA30(17.36)/MA60(20.62)。下方14.09(今低)/13.60(测算支撑)，上方14.90(今高)/14.79(MA5)。</p>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>方向</th><th>价位</th><th>依据</th></tr>
+    
+    <tr><td class="hl-green"><span class="hl-red">支撑位</span></td><td><strong>14.09</strong></td><td>今日低点</td></tr>
+    
+    <tr><td class="hl-green"><span class="hl-red">中支撑</span></td><td>13.60</td><td>测算支撑</td></tr>
+    
+    <tr><td class="hl-red"><span class="hl-green">压力位</span></td><td><strong>14.90</strong></td><td>今日高点</td></tr>
+    
+    <tr><td class="hl-red"><span class="hl-green">关键压力</span></td><td>14.79</td><td>MA5</td></tr>
+    
+  </table>
+  </div>
+  <div class="judge-boxdown">
+    <p><strong>核心判断：</strong>📉 <strong>-2.84%（H股跟跌，主力-0.77亿净流出+减仓-1.62%，参考A股）</strong>收14.35探14.09冲14.90，缩量(量比0.56)。跌破MA5(14.79)/MA10(14.86)/MA20(15.43)/MA30(17.36)/MA60(20.62)，均线空头排列。下方14.09/13.60支撑，上方14.90/14.79压力。</p>
+  </div>
+</div>
+
+<hr class="sep hr-sep">
+
+
+<!-- ════════════════ 5️⃣ 大为股份 002213 ════════════════ -->
+<div class="card" data-direction="up" id="dawei">
+  <div class="card-header">
+    <div>
+      <span class="stock-name">大为股份 <span class="stock-code">002213 · 深市主板</span></span>
+      
+      <span class="stock-tag tag-long" style="margin-left:8px;">存储模组</span>
+      
+    </div>
+    <span class="dir dir-up">📈 +0.83%（站上MA5(20.51)…）</span>
+  </div>
+
+  <div class="section-title"><span class="icon">⚡</span> 快览（行情数据）</div>
+  <div class="kuailan-grid">
+    <div class="kuailan-item"><strong>📊 收盘</strong><br> <span class="hl-red">20.53元 <strong>+0.83%</strong></span> 📈</div>
+    <div class="kuailan-item"><strong>📌 开盘</strong><br> —</div>
+    <div class="kuailan-item"><strong>📈 盘中</strong><br> 收盘20.53 +0.83%上涨，探19.99冲20.81收20.53（量比0.76缩量、成交2.74亿），主力增仓+2.50%+主力资金流向+0.07亿净流入，特大+0.02/大单+0.03亿净流入，散户-7.93流出</div>
+    <div class="kuailan-item"><strong>💥 振幅</strong><br> 4.03%</div>
+    <div class="kuailan-item"><strong>💰 成交额</strong><br> <strong>2.74亿</strong></div>
+    <div class="kuailan-item"><strong>📏 量比</strong><br> <span class="hl-green"><strong>0.76 缩量</strong></span></div>
+    <div class="kuailan-item"><strong>🔄 换手率</strong><br> 6.48%<br><span style="font-size:11px;color:var(--muted);">—</span></div>
+    <div class="kuailan-item kuailan-ma"><strong>📐 均线系统</strong><br> 收20.53 &gt; MA5 20.51 &gt; MA30 20.25 &gt; MA10 20.03 &gt; MA20 19.82，低于MA60 23.19<br><span class="hl-red">收盘20.53 +0.83%上涨，探19.99冲20.81收20.53（量比0.76缩量、成交2.74亿），主力增仓+2.50%+主力资金流向+0.07亿净流入，特大+0.02/大单+0.03亿净流入，散户-7.93流出，站上MA5(20.51)/MA30(20.25)/MA10(20.03)/MA20(19.82)，低于MA60(23.19)</span></div>
+    <div class="kuailan-item kuailan-ma"><strong>⚙️ 技术指标（MA5偏离+BOLL）</strong><br> <strong>MA5偏离 <span class="hl-red">+0.12%</span></strong>（收于MA5上方）<br>BOLL 中轨≈MA20 19.82<br><span class="hl-red">盘中冲高20.81后回落收20.53，留上影，盘中下探19.99后回升，站上MA5。</span></div>
+  </div>
+
+  <div class="section-title"><span class="icon">💰</span> 主力资金</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>维度（Level-2）</th><th>金额</th><th>信号</th><th>解读</th></tr>
+    
+    <tr><td>特大单净买入额</td><td><span class="hl-red"><strong>+0.02亿 ✅</strong></span></td><td><span class="hl-red">✅ 净流入</span></td><td>特大单净买入额净流入0.02亿</td></tr>
+    
+    <tr><td>大单净买入额</td><td><span class="hl-red"><strong>+0.03亿 ✅</strong></span></td><td><span class="hl-red">✅ 净流入</span></td><td>大单净买入额净流入0.03亿</td></tr>
+    
+    <tr><td>主力资金流向</td><td><span class="hl-red"><strong>+0.07亿 ✅</strong></span></td><td><span class="hl-red">✅ 净流入</span></td><td>主力资金流向净流入0.07亿</td></tr>
+    
+    <tr><td>主力增仓占比</td><td><span class="hl-red"><strong>+2.50% ✅</strong></span></td><td><span class="hl-red">✅ 增仓</span></td><td>主力增仓2.50%</td></tr>
+    
+    <tr><td>散户指数</td><td><span class="hl-green"><strong>-7.93</strong></span></td><td><span class="hl-green">🔄 流出</span></td><td>散户流出</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">🔍</span> 资金流向主动/被动逐档拆解</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>档位</th><th>主动买入</th><th>主动卖出</th><th>主动净额</th><th>被动买入</th><th>被动卖出</th><th>被动净额</th><th>单档合计</th><th>意图</th></tr>
+    
+    <tr>
+      <td><strong>特大单</strong></td>
+      <td>+0.03</td>
+      <td>+0.00</td>
+      <td class="hl-red">+0.03</td>
+      <td>+0.04</td>
+      <td>+0.04</td>
+      <td class="hl-green">-0.01</td>
+      <td class="hl-red">+0.02</td>
+      <td style="font-size:12px;">多空平衡，方向不明确</td>
+    </tr>
+    
+    <tr>
+      <td><strong>大单</strong></td>
+      <td>+0.12</td>
+      <td>+0.08</td>
+      <td class="hl-red">+0.04</td>
+      <td>+0.07</td>
+      <td>+0.11</td>
+      <td class="hl-green">-0.03</td>
+      <td class="hl-red">+0.01</td>
+      <td style="font-size:12px;">多空平衡，方向不明确</td>
+    </tr>
+    
+    <tr>
+      <td><strong>中单</strong></td>
+      <td>+0.39</td>
+      <td>+0.44</td>
+      <td class="hl-green">-0.05</td>
+      <td>+0.38</td>
+      <td>+0.38</td>
+      <td class="">-0.00</td>
+      <td class="hl-green">-0.05</td>
+      <td style="font-size:12px;">多空平衡，方向不明确</td>
+    </tr>
+    
+    <tr>
+      <td><strong>小单</strong></td>
+      <td>+0.78</td>
+      <td>+0.89</td>
+      <td class="hl-green">-0.11</td>
+      <td>+0.93</td>
+      <td>+0.80</td>
+      <td class="hl-red">+0.13</td>
+      <td class="hl-red">+0.02</td>
+      <td style="font-size:12px;">多空平衡，方向不明确</td>
+    </tr>
+    
+  </table>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:4px;">主动净合计: <strong><span class="hl-green">-0.09亿</span></strong> | 被动净合计: <strong><span class="hl-red">0.09亿</span></strong> | 主动卖出+被动买入对冲，资金博弈激烈</p>
+
+  <div class="section-title"><span class="icon">🧩</span> 筹码分布</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>指标</th><th>数据</th></tr>
+    
+    <tr><td>主力控盘比例</td><td><strong>9.48%</strong>（低控盘）</td></tr>
+    
+    <tr><td>平均成本</td><td>20.09元</td></tr>
+    
+    <tr><td>集中度90</td><td>22.0（相对分散）</td></tr>
+    
+    <tr><td>70%成本区间</td><td>19.50~22.50（现价20.53位于区间下部）</td></tr>
+    
+    <tr><td>获利比例</td><td>53.7%（套牢46.3%）</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">💳</span> 融资融券</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>指标</th><th>数据</th><th>态度</th></tr>
+    
+    <tr><td>融资余额</td><td>1.16亿</td><td>适度（2.73%）</td></tr>
+    
+    <tr><td>融资余额/流通市值</td><td><span class="hl-green"><strong>2.73%</strong></span></td><td>适度</td></tr>
+    
+    <tr><td>融资净买入</td><td><span class="hl-green">-0.07亿</span></td><td>流出</td></tr>
+    
+    <tr><td>融券余额</td><td>0.00亿</td><td>低</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">🏢</span> 机构吸筹判断</div>
+  <ul class="checklist">
+    
+    <li>📈 <strong>+0.83%上涨</strong>，振幅4.03%，探19.99冲20.81收20.53（缩量，量比0.76）</li>
+    
+    <li>✅ 主力资金流向+0.07亿净流入，主力增仓+2.50%</li>
+    
+    <li>✅ 特大+0.02/大单+0.03亿净买入额口径净流入</li>
+    
+    <li>🔄 散户-7.93流出（散户离场）</li>
+    
+    <li>💰 杠杆2.73%适度，融资-0.07亿流出</li>
+    
+    <li>🏢 股东67,205户(较上期-9.79%集中) | 公告2026-10-24</li>
+    
+    <li>🏦 北向持股0.28%（深股通）</li>
+    
+    <li><strong>解读：</strong>收盘20.53 +0.83%，探19.99冲20.81收20.53（量比0.76、成交2.74亿），主力增仓+2.50%+主力资金流向+0.07亿净流入，特大+0.02/大单+0.03亿，散户-7.93。盘中冲高20.81后回落，留上影、盘中下探19.99后回升。获利53.7%套牢46.3%。杠杆2.73%适度。现价20.53位于70%成本区间(19.50~22.50)下部，下方支撑19.99(今低)/19.50(70%下沿)，上方压力20.81(今高)/23.19(MA60)。</li>
+    
+  </ul>
+
+  <div class="section-title"><span class="icon">📐</span> 动态估值</div>
+  <ul class="checklist">
+    
+    <li><strong>PE（TTM）：</strong>780.18倍</li>
+    
+    <li><strong>动态PE：</strong>256.71倍</li>
+    
+    <li><strong>PB：</strong>7.50倍</li>
+    
+    <li><strong>机构控盘：</strong>9.48%（低控盘）</li>
+    
+    <li><strong>流通市值：</strong>42.54亿</li>
+    
+    <li><strong>定位：</strong>存储模组+车规存储，小市值高弹性。</li>
+    
+  </ul>
+
+  <div class="section-title"><span class="icon">🔮</span> 走势研判</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:6px;"><strong>中长线：</strong>存储模组+车规存储，小市值高弹性。</p>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:10px;"><strong>短线：</strong><span class="hl-red"><strong>+0.83%（主力+0.07亿净流入+增仓+2.50%，散户-7.93）</strong></span> +0.83%，缩量(量比0.76)，收20.53探19.99冲20.81。站上MA5(20.51)/MA30(20.25)/MA10(20.03)/MA20(19.82)，低于MA60(23.19)。杠杆2.73%适度。下方19.99(今低)/19.50(70%下沿)，上方20.81(今高)/23.19(MA60)。</p>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>方向</th><th>价位</th><th>依据</th></tr>
+    
+    <tr><td class="hl-green"><span class="hl-red">支撑位</span></td><td><strong>19.99</strong></td><td>今日低点</td></tr>
+    
+    <tr><td class="hl-green"><span class="hl-red">中支撑</span></td><td>19.50</td><td>70%下沿</td></tr>
+    
+    <tr><td class="hl-red"><span class="hl-green">压力位</span></td><td><strong>20.81</strong></td><td>今日高点</td></tr>
+    
+    <tr><td class="hl-red"><span class="hl-green">关键压力</span></td><td>23.19</td><td>MA60</td></tr>
+    
+  </table>
+  </div>
+  <div class="judge-boxup">
+    <p><strong>核心判断：</strong>📈 <strong>+0.83%（主力+0.07亿净流入+增仓+2.50%，散户-7.93流出，杠杆2.73%适度）</strong>收20.53探19.99冲20.81，缩量(量比0.76)。站上MA5(20.51)/MA30(20.25)/MA10(20.03)/MA20(19.82)，低于MA60(23.19)。下方19.99/19.50支撑，上方20.81/23.19压力。</p>
+  </div>
+</div>
+
+<hr class="sep hr-sep">
+
+
+<!-- ════════════════ 6️⃣ 中微公司 688012 ════════════════ -->
+<div class="card" data-direction="down" id="zhongwei">
+  <div class="card-header">
+    <div>
+      <span class="stock-name">中微公司 <span class="stock-code">688012 · 科创板</span></span>
+      
+      <span class="stock-tag tag-long" style="margin-left:8px;">半导体设备</span>
+      
+    </div>
+    <span class="dir dir-down">📉 -1.30%（低于MA5(273.50)…）</span>
+  </div>
+
+  <div class="section-title"><span class="icon">⚡</span> 快览（行情数据）</div>
+  <div class="kuailan-grid">
+    <div class="kuailan-item"><strong>📊 收盘</strong><br> <span class="hl-green">267.49元 <strong>-1.30%</strong></span> 📉</div>
+    <div class="kuailan-item"><strong>📌 开盘</strong><br> （开270.00）</div>
+    <div class="kuailan-item"><strong>📈 盘中</strong><br> 收盘267.49 -1.30%下跌，探263.51冲274.34收267.49（量比0.90缩量、成交54.01亿），主力增仓+8.71%+主力资金流向+4.70亿净流入，特大-0.69/大单-0.15亿净流出，散户-74.92流出</div>
+    <div class="kuailan-item"><strong>💥 振幅</strong><br> 4.00%</div>
+    <div class="kuailan-item"><strong>💰 成交额</strong><br> <strong>54.01亿</strong></div>
+    <div class="kuailan-item"><strong>📏 量比</strong><br> <span class="hl-green"><strong>0.90 缩量</strong></span></div>
+    <div class="kuailan-item"><strong>🔄 换手率</strong><br> 2.14%<br><span style="font-size:11px;color:var(--muted);">—</span></div>
+    <div class="kuailan-item kuailan-ma"><strong>📐 均线系统</strong><br> 收267.49 &lt; MA10 270.27 &lt; MA5 273.50 &lt; MA60 280.73，高于MA20 259.62 &gt; MA30 251.57<br><span class="hl-green">收盘267.49 -1.30%下跌，探263.51冲274.34收267.49（量比0.90缩量、成交54.01亿），主力增仓+8.71%+主力资金流向+4.70亿净流入，特大-0.69/大单-0.15亿净流出，散户-74.92流出，站上MA20(259.62)/MA30(251.57)，低于MA5(273.50)/MA10(270.27)/MA60(280.73)</span></div>
+    <div class="kuailan-item kuailan-ma"><strong>⚙️ 技术指标（MA5偏离+BOLL）</strong><br> <strong>MA5偏离 <span class="hl-green">-2.20%</span></strong>（收于MA5下方）<br>BOLL 中轨≈MA20 259.62<br><span class="hl-green">盘中冲高274.34后回落收267.49，留上影，盘中下探263.51后回升，位于MA5下方2.20%。</span></div>
+  </div>
+
+  <div class="section-title"><span class="icon">💰</span> 主力资金</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>维度（Level-2）</th><th>金额</th><th>信号</th><th>解读</th></tr>
+    
+    <tr><td>特大单净买入额</td><td><span class="hl-green"><strong>-0.69亿 ❌</strong></span></td><td><span class="hl-green">❌ 净流出</span></td><td>特大单净买入额净流出0.69亿</td></tr>
+    
+    <tr><td>大单净买入额</td><td><span class="hl-green"><strong>-0.15亿 ❌</strong></span></td><td><span class="hl-green">❌ 净流出</span></td><td>大单净买入额净流出0.15亿</td></tr>
+    
+    <tr><td>主力资金流向</td><td><span class="hl-red"><strong>+4.70亿 ✅</strong></span></td><td><span class="hl-red">✅ 净流入</span></td><td>主力资金流向净流入4.70亿</td></tr>
+    
+    <tr><td>主力增仓占比</td><td><span class="hl-red"><strong>+8.71% ✅</strong></span></td><td><span class="hl-red">✅ 增仓</span></td><td>主力增仓8.71%</td></tr>
+    
+    <tr><td>散户指数</td><td><span class="hl-red"><strong>-74.92</strong></span></td><td><span class="hl-red">🔄 流出</span></td><td>散户流出</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">🔍</span> 资金流向主动/被动逐档拆解</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>档位</th><th>主动买入</th><th>主动卖出</th><th>主动净额</th><th>被动买入</th><th>被动卖出</th><th>被动净额</th><th>单档合计</th><th>意图</th></tr>
+    
+    <tr>
+      <td><strong>特大单</strong></td>
+      <td>+8.05</td>
+      <td>+6.25</td>
+      <td class="hl-red">+1.80</td>
+      <td>+5.21</td>
+      <td>+7.70</td>
+      <td class="hl-green">-2.50</td>
+      <td class="hl-green">-0.69</td>
+      <td style="font-size:12px;">主动买入为主，进攻意图明显</td>
+    </tr>
+    
+    <tr>
+      <td><strong>大单</strong></td>
+      <td>+9.94</td>
+      <td>+7.04</td>
+      <td class="hl-red">+2.90</td>
+      <td>+4.99</td>
+      <td>+7.34</td>
+      <td class="hl-green">-2.36</td>
+      <td class="hl-red">+0.54</td>
+      <td style="font-size:12px;">主动买入为主，进攻意图明显</td>
+    </tr>
+    
+    <tr>
+      <td><strong>中单</strong></td>
+      <td>+11.05</td>
+      <td>+11.07</td>
+      <td class="hl-green">-0.01</td>
+      <td>+14.12</td>
+      <td>+13.79</td>
+      <td class="hl-red">+0.33</td>
+      <td class="hl-red">+0.31</td>
+      <td style="font-size:12px;">多空平衡，方向不明确</td>
+    </tr>
+    
+    <tr>
+      <td><strong>小单</strong></td>
+      <td>+0.27</td>
+      <td>+0.34</td>
+      <td class="hl-green">-0.07</td>
+      <td>+0.38</td>
+      <td>+0.48</td>
+      <td class="hl-green">-0.09</td>
+      <td class="hl-green">-0.16</td>
+      <td style="font-size:12px;">多空平衡，方向不明确</td>
+    </tr>
+    
+  </table>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:4px;">主动净合计: <strong><span class="hl-red">4.62亿</span></strong> | 被动净合计: <strong><span class="hl-green">-4.62亿</span></strong> | 主动买入+被动卖出对冲，有资金主动做多</p>
+
+  <div class="section-title"><span class="icon">🧩</span> 筹码分布</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>指标</th><th>数据</th></tr>
+    
+    <tr><td>主力控盘比例</td><td><strong>52.47%</strong>（高控盘）</td></tr>
+    
+    <tr><td>平均成本</td><td>257.98元</td></tr>
+    
+    <tr><td>集中度90</td><td>27.4（相对分散）</td></tr>
+    
+    <tr><td>70%成本区间</td><td>241.53~363.54（现价267.49位于区间下部）</td></tr>
+    
+    <tr><td>获利比例</td><td>44.4%（套牢55.7%）</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">💳</span> 融资融券</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>指标</th><th>数据</th><th>态度</th></tr>
+    
+    <tr><td>融资余额</td><td>40.38亿</td><td>安全（1.60%）</td></tr>
+    
+    <tr><td>融资余额/流通市值</td><td><span class="hl-green"><strong>1.60%</strong></span></td><td>安全</td></tr>
+    
+    <tr><td>融资净买入</td><td><span class="hl-red">+1.29亿</span></td><td>流入</td></tr>
+    
+    <tr><td>融券余额</td><td>0.45亿</td><td>低</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">🏢</span> 机构吸筹判断</div>
+  <ul class="checklist">
+    
+    <li>📉 <strong>-1.30%下跌</strong>，振幅4.00%，探263.51冲274.34收267.49（缩量，量比0.90）</li>
+    
+    <li>✅ 主力资金流向+4.70亿净流入，主力增仓+8.71%</li>
+    
+    <li>❌ 特大-0.69/大单-0.15亿净买入额口径净流出</li>
+    
+    <li>🔄 散户-74.92流出（散户离场）</li>
+    
+    <li>💰 杠杆1.60%安全，融资+1.29亿流入</li>
+    
+    <li>🏢 股东79,193户(较上期-11.86%集中) | 公告2026-10-31</li>
+    
+    <li>🏦 北向持股12.04%（沪股通）</li>
+    
+    <li><strong>解读：</strong>收盘267.49 -1.30%，探263.51冲274.34收267.49（量比0.90、成交54.01亿），主力增仓+8.71%+主力资金流向+4.70亿净流入，特大-0.69/大单-0.15亿，散户-74.92。盘中冲高274.34后回落，留上影、盘中下探263.51后回升。获利44.4%套牢55.7%。杠杆1.60%安全。现价267.49位于70%成本区间(241.53~363.54)下部，下方支撑263.51(今低)/259.62(MA20)，上方压力274.34(今高)/280.73(MA60)。</li>
+    
+  </ul>
+
+  <div class="section-title"><span class="icon">📐</span> 动态估值</div>
+  <ul class="checklist">
+    
+    <li><strong>PE（TTM）：</strong>50.89倍</li>
+    
+    <li><strong>动态PE：</strong>46.48倍</li>
+    
+    <li><strong>PB：</strong>8.16倍</li>
+    
+    <li><strong>机构控盘：</strong>52.47%（高控盘）</li>
+    
+    <li><strong>流通市值：</strong>2520.28亿</li>
+    
+    <li><strong>定位：</strong>刻蚀设备龙头，国产设备核心资产。</li>
+    
+  </ul>
+
+  <div class="section-title"><span class="icon">🔮</span> 走势研判</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:6px;"><strong>中长线：</strong>刻蚀设备龙头，国产设备核心资产。</p>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:10px;"><strong>短线：</strong><span class="hl-green"><strong>-1.30%（主力+4.70亿净流入+增仓+8.71%，散户-74.92）</strong></span> -1.30%，缩量(量比0.90)，收267.49探263.51冲274.34。站上MA20(259.62)/MA30(251.57)，低于MA5(273.50)/MA10(270.27)/MA60(280.73)。杠杆1.60%安全。下方263.51(今低)/259.62(MA20)，上方274.34(今高)/280.73(MA60)。</p>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>方向</th><th>价位</th><th>依据</th></tr>
+    
+    <tr><td class="hl-green"><span class="hl-red">支撑位</span></td><td><strong>263.51</strong></td><td>今日低点</td></tr>
+    
+    <tr><td class="hl-green"><span class="hl-red">中支撑</span></td><td>259.62</td><td>MA20</td></tr>
+    
+    <tr><td class="hl-red"><span class="hl-green">压力位</span></td><td><strong>274.34</strong></td><td>今日高点</td></tr>
+    
+    <tr><td class="hl-red"><span class="hl-green">关键压力</span></td><td>280.73</td><td>MA60</td></tr>
+    
+  </table>
+  </div>
+  <div class="judge-boxdown">
+    <p><strong>核心判断：</strong>📉 <strong>-1.30%（主力+4.70亿净流入+增仓+8.71%，散户-74.92流出，杠杆1.60%安全）</strong>收267.49探263.51冲274.34，缩量(量比0.90)。站上MA20(259.62)/MA30(251.57)，低于MA5(273.50)/MA10(270.27)/MA60(280.73)。下方263.51/259.62支撑，上方274.34/280.73压力。</p>
+  </div>
+</div>
+
+<hr class="sep hr-sep">
+
+
+<!-- ════════════════ 7️⃣ 华阳国际 002949 ════════════════ -->
+<div class="card" data-direction="down" id="huayang">
+  <div class="card-header">
+    <div>
+      <span class="stock-name">华阳国际 <span class="stock-code">002949 · 深市主板</span></span>
+      
+      <span class="stock-tag tag-long" style="margin-left:8px;">建筑设计</span>
+      
+    </div>
+    <span class="dir dir-down">📉 -2.84%（跌破MA5(10.46)…）</span>
+  </div>
+
+  <div class="section-title"><span class="icon">⚡</span> 快览（行情数据）</div>
+  <div class="kuailan-grid">
+    <div class="kuailan-item"><strong>📊 收盘</strong><br> <span class="hl-green">10.26元 <strong>-2.84%</strong></span> 📉</div>
+    <div class="kuailan-item"><strong>📌 开盘</strong><br> （开10.48）</div>
+    <div class="kuailan-item"><strong>📈 盘中</strong><br> 收盘10.26 -2.84%下跌，探10.12冲10.59收10.26（量比0.70缩量、成交0.61亿），主力增仓-2.97%+主力资金流向-0.02亿净流出，特大-0.02/大单-0.04亿净流出，散户+15.13流入</div>
+    <div class="kuailan-item"><strong>💥 振幅</strong><br> 4.45%</div>
+    <div class="kuailan-item"><strong>💰 成交额</strong><br> <strong>0.61亿</strong></div>
+    <div class="kuailan-item"><strong>📏 量比</strong><br> <span class="hl-green"><strong>0.70 缩量</strong></span></div>
+    <div class="kuailan-item"><strong>🔄 换手率</strong><br> 3.89%<br><span style="font-size:11px;color:var(--muted);">—</span></div>
+    <div class="kuailan-item kuailan-ma"><strong>📐 均线系统</strong><br> 收10.26 &lt; MA5 10.46 &lt; MA10 10.55 &lt; MA20 10.86 &lt; MA30 11.68 &lt; MA60 12.30<br><span class="hl-green">收盘10.26 -2.84%下跌，探10.12冲10.59收10.26（量比0.70缩量、成交0.61亿），主力增仓-2.97%+主力资金流向-0.02亿净流出，特大-0.02/大单-0.04亿净流出，散户+15.13流入，跌破MA5(10.46)/MA10(10.55)/MA20(10.86)/MA30(11.68)/MA60(12.30)，均线空头排列</span></div>
+    <div class="kuailan-item kuailan-ma"><strong>⚙️ 技术指标（MA5偏离+BOLL）</strong><br> <strong>MA5偏离 <span class="hl-green">-1.89%</span></strong>（收于MA5下方）<br>BOLL 中轨≈MA20 10.86<br><span class="hl-green">盘中冲高10.59后回落收10.26，留上影，盘中下探10.12后回升，位于MA5下方1.89%。</span></div>
+  </div>
+
+  <div class="section-title"><span class="icon">💰</span> 主力资金</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>维度（Level-2）</th><th>金额</th><th>信号</th><th>解读</th></tr>
+    
+    <tr><td>特大单净买入额</td><td><span class="hl-green"><strong>-0.02亿 ❌</strong></span></td><td><span class="hl-green">❌ 净流出</span></td><td>特大单净买入额净流出0.02亿</td></tr>
+    
+    <tr><td>大单净买入额</td><td><span class="hl-green"><strong>-0.04亿 ❌</strong></span></td><td><span class="hl-green">❌ 净流出</span></td><td>大单净买入额净流出0.04亿</td></tr>
+    
+    <tr><td>主力资金流向</td><td><span class="hl-green"><strong>-0.02亿 ❌</strong></span></td><td><span class="hl-green">❌ 净流出</span></td><td>主力资金流向净流出0.02亿</td></tr>
+    
+    <tr><td>主力增仓占比</td><td><span class="hl-green"><strong>-2.97% ❌</strong></span></td><td><span class="hl-green">❌ 减仓</span></td><td>主力减仓2.97%</td></tr>
+    
+    <tr><td>散户指数</td><td><span class="hl-red"><strong>+15.13</strong></span></td><td><span class="hl-red">🔄 流入</span></td><td>散户流入</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">🔍</span> 资金流向主动/被动逐档拆解</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>档位</th><th>主动买入</th><th>主动卖出</th><th>主动净额</th><th>被动买入</th><th>被动卖出</th><th>被动净额</th><th>单档合计</th><th>意图</th></tr>
+    
+    <tr>
+      <td><strong>特大单</strong></td>
+      <td>+0.00</td>
+      <td>+0.01</td>
+      <td class="hl-green">-0.01</td>
+      <td>+0.00</td>
+      <td>+0.01</td>
+      <td class="hl-green">-0.01</td>
+      <td class="hl-green">-0.02</td>
+      <td style="font-size:12px;">多空平衡，方向不明确</td>
+    </tr>
+    
+    <tr>
+      <td><strong>大单</strong></td>
+      <td>+0.02</td>
+      <td>+0.03</td>
+      <td class="hl-green">-0.01</td>
+      <td>+0.01</td>
+      <td>+0.02</td>
+      <td class="hl-green">-0.01</td>
+      <td class="hl-green">-0.02</td>
+      <td style="font-size:12px;">多空平衡，方向不明确</td>
+    </tr>
+    
+    <tr>
+      <td><strong>中单</strong></td>
+      <td>+0.08</td>
+      <td>+0.09</td>
+      <td class="hl-green">-0.01</td>
+      <td>+0.11</td>
+      <td>+0.07</td>
+      <td class="hl-red">+0.04</td>
+      <td class="hl-red">+0.02</td>
+      <td style="font-size:12px;">多空平衡，方向不明确</td>
+    </tr>
+    
+    <tr>
+      <td><strong>小单</strong></td>
+      <td>+0.16</td>
+      <td>+0.20</td>
+      <td class="hl-green">-0.04</td>
+      <td>+0.22</td>
+      <td>+0.17</td>
+      <td class="hl-red">+0.05</td>
+      <td class="hl-red">+0.02</td>
+      <td style="font-size:12px;">多空平衡，方向不明确</td>
+    </tr>
+    
+  </table>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:4px;">主动净合计: <strong><span class="hl-green">-0.07亿</span></strong> | 被动净合计: <strong><span class="hl-red">0.07亿</span></strong> | 主动卖出+被动买入对冲，资金博弈激烈</p>
+
+  <div class="section-title"><span class="icon">🧩</span> 筹码分布</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>指标</th><th>数据</th></tr>
+    
+    <tr><td>主力控盘比例</td><td><strong>12.58%</strong>（低控盘）</td></tr>
+    
+    <tr><td>平均成本</td><td>11.13元</td></tr>
+    
+    <tr><td>集中度90</td><td>15.4（相对集中）</td></tr>
+    
+    <tr><td>70%成本区间</td><td>10.15~12.90（现价10.26位于区间下沿）</td></tr>
+    
+    <tr><td>获利比例</td><td>22.5%（套牢77.5%）</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">💳</span> 融资融券</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>指标</th><th>数据</th><th>态度</th></tr>
+    
+    <tr><td>融资余额</td><td>无数据</td><td>—</td></tr>
+    
+    <tr><td>融资余额/流通市值</td><td>无两融</td><td>—</td></tr>
+    
+    <tr><td>融资净买入</td><td>无数据</td><td>—</td></tr>
+    
+    <tr><td>融券余额</td><td>无数据</td><td>—</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">🏢</span> 机构吸筹判断</div>
+  <ul class="checklist">
+    
+    <li>📉 <strong>-2.84%下跌</strong>，振幅4.45%，探10.12冲10.59收10.26（缩量，量比0.70）</li>
+    
+    <li>❌ 主力资金流向-0.02亿净流出，主力减仓-2.97%</li>
+    
+    <li>❌ 特大-0.02/大单-0.04亿净买入额口径净流出</li>
+    
+    <li>🔄 散户+15.13流入（散户接盘）</li>
+    
+    <li>💰 无两融数据</li>
+    
+    <li>🏢 股东13,119户(较上期+13.29%分散) | 公告2026-10-29</li>
+    
+    <li>🏦 北向数据缺失</li>
+    
+    <li><strong>解读：</strong>收盘10.26 -2.84%，探10.12冲10.59收10.26（量比0.70、成交0.61亿），主力增仓-2.97%+主力资金流向-0.02亿净流出，特大-0.02/大单-0.04亿，散户+15.13。盘中冲高10.59后回落，留上影、盘中下探10.12后回升。获利22.5%套牢77.5%。无两融。现价10.26位于70%成本区间(10.15~12.90)下沿，下方支撑10.12(今低)/10.15(70%下沿)，上方压力10.59(今高)/10.46(MA5)。</li>
+    
+  </ul>
+
+  <div class="section-title"><span class="icon">📐</span> 动态估值</div>
+  <ul class="checklist">
+    
+    <li><strong>PE（TTM）：</strong>24.70倍</li>
+    
+    <li><strong>动态PE：</strong>24.55倍</li>
+    
+    <li><strong>PB：</strong>1.40倍</li>
+    
+    <li><strong>机构控盘：</strong>12.58%（低控盘）</li>
+    
+    <li><strong>流通市值：</strong>15.59亿</li>
+    
+    <li><strong>定位：</strong>建筑设计+BIM，小市值低估值品种。</li>
+    
+  </ul>
+
+  <div class="section-title"><span class="icon">🔮</span> 走势研判</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:6px;"><strong>中长线：</strong>建筑设计+BIM，小市值低估值品种。</p>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:10px;"><strong>短线：</strong><span class="hl-green"><strong>-2.84%（主力-0.02亿净流出+减仓-2.97%，散户+15.13）</strong></span> -2.84%，缩量(量比0.70)，收10.26探10.12冲10.59。跌破MA5(10.46)/MA10(10.55)/MA20(10.86)/MA30(11.68)/MA60(12.30)，均线空头排列。无两融。下方10.12(今低)/10.15(70%下沿)，上方10.59(今高)/10.46(MA5)。</p>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>方向</th><th>价位</th><th>依据</th></tr>
+    
+    <tr><td class="hl-green"><span class="hl-red">支撑位</span></td><td><strong>10.12</strong></td><td>今日低点</td></tr>
+    
+    <tr><td class="hl-green"><span class="hl-red">中支撑</span></td><td>10.15</td><td>70%下沿</td></tr>
+    
+    <tr><td class="hl-red"><span class="hl-green">压力位</span></td><td><strong>10.59</strong></td><td>今日高点</td></tr>
+    
+    <tr><td class="hl-red"><span class="hl-green">关键压力</span></td><td>10.46</td><td>MA5</td></tr>
+    
+  </table>
+  </div>
+  <div class="judge-boxdown">
+    <p><strong>核心判断：</strong>📉 <strong>-2.84%（主力-0.02亿净流出+减仓-2.97%，散户+15.13流入）</strong>收10.26探10.12冲10.59，缩量(量比0.70)。跌破MA5(10.46)/MA10(10.55)/MA20(10.86)/MA30(11.68)/MA60(12.30)，均线空头排列。下方10.12/10.15支撑，上方10.59/10.46压力。</p>
+  </div>
+</div>
+
+<hr class="sep hr-sep">
+
+
+<!-- ════════════════ 8️⃣ 惠科股份 001399 ════════════════ -->
+<div class="card" data-direction="down" id="huike">
+  <div class="card-header">
+    <div>
+      <span class="stock-name">惠科股份 <span class="stock-code">001399 · 深市主板</span></span>
+      
+      <span class="stock-tag tag-long" style="margin-left:8px;">面板显示</span>
+      
+    </div>
+    <span class="dir dir-down">📉 -1.46%（跌破MA5(14.85)…）</span>
+  </div>
+
+  <div class="section-title"><span class="icon">⚡</span> 快览（行情数据）</div>
+  <div class="kuailan-grid">
+    <div class="kuailan-item"><strong>📊 收盘</strong><br> <span class="hl-green">14.84元 <strong>-1.46%</strong></span> 📉</div>
+    <div class="kuailan-item"><strong>📌 开盘</strong><br> —</div>
+    <div class="kuailan-item"><strong>📈 盘中</strong><br> 收盘14.84 -1.46%下跌，探14.68冲15.00收14.84（量比0.50缩量、成交1.41亿），主力增仓-5.38%+主力资金流向-0.08亿净流出，特大-0.01/大单-0.07亿净流出，散户+24.10流入</div>
+    <div class="kuailan-item"><strong>💥 振幅</strong><br> 2.12%</div>
+    <div class="kuailan-item"><strong>💰 成交额</strong><br> <strong>1.41亿</strong></div>
+    <div class="kuailan-item"><strong>📏 量比</strong><br> <span class="hl-green"><strong>0.50 缩量</strong></span></div>
+    <div class="kuailan-item"><strong>🔄 换手率</strong><br> 2.20%<br><span style="font-size:11px;color:var(--muted);">—</span></div>
+    <div class="kuailan-item kuailan-ma"><strong>📐 均线系统</strong><br> 收14.84 &lt; MA5 14.85 &lt; MA10 14.87 &lt; MA20 15.05 &lt; MA30 15.49 &lt; MA60 17.65<br><span class="hl-green">收盘14.84 -1.46%下跌，探14.68冲15.00收14.84（量比0.50缩量、成交1.41亿），主力增仓-5.38%+主力资金流向-0.08亿净流出，特大-0.01/大单-0.07亿净流出，散户+24.10流入，跌破MA5(14.85)/MA10(14.87)/MA20(15.05)/MA30(15.49)/MA60(17.65)，均线空头排列</span></div>
+    <div class="kuailan-item kuailan-ma"><strong>⚙️ 技术指标（MA5偏离+BOLL）</strong><br> <strong>MA5偏离 <span class="hl-green">-0.04%</span></strong>（收于MA5下方）<br>BOLL 中轨≈MA20 15.05<br><span class="hl-green">盘中冲高15.00后回落收14.84，留上影，盘中下探14.68后回升，贴近MA5下方震荡。</span></div>
+  </div>
+
+  <div class="section-title"><span class="icon">💰</span> 主力资金</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>维度（Level-2）</th><th>金额</th><th>信号</th><th>解读</th></tr>
+    
+    <tr><td>特大单净买入额</td><td><span class="hl-green"><strong>-0.01亿 ❌</strong></span></td><td><span class="hl-green">❌ 净流出</span></td><td>特大单净买入额净流出0.01亿</td></tr>
+    
+    <tr><td>大单净买入额</td><td><span class="hl-green"><strong>-0.07亿 ❌</strong></span></td><td><span class="hl-green">❌ 净流出</span></td><td>大单净买入额净流出0.07亿</td></tr>
+    
+    <tr><td>主力资金流向</td><td><span class="hl-green"><strong>-0.08亿 ❌</strong></span></td><td><span class="hl-green">❌ 净流出</span></td><td>主力资金流向净流出0.08亿</td></tr>
+    
+    <tr><td>主力增仓占比</td><td><span class="hl-green"><strong>-5.38% ❌</strong></span></td><td><span class="hl-green">❌ 减仓</span></td><td>主力减仓5.38%</td></tr>
+    
+    <tr><td>散户指数</td><td><span class="hl-red"><strong>+24.10</strong></span></td><td><span class="hl-red">🔄 流入</span></td><td>散户流入</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">🔍</span> 资金流向主动/被动逐档拆解</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>档位</th><th>主动买入</th><th>主动卖出</th><th>主动净额</th><th>被动买入</th><th>被动卖出</th><th>被动净额</th><th>单档合计</th><th>意图</th></tr>
+    
+    <tr>
+      <td><strong>特大单</strong></td>
+      <td>+0.00</td>
+      <td>+0.03</td>
+      <td class="hl-green">-0.03</td>
+      <td>+0.01</td>
+      <td>+0.00</td>
+      <td class="hl-red">+0.01</td>
+      <td class="hl-green">-0.01</td>
+      <td style="font-size:12px;">多空平衡，方向不明确</td>
+    </tr>
+    
+    <tr>
+      <td><strong>大单</strong></td>
+      <td>+0.06</td>
+      <td>+0.11</td>
+      <td class="hl-green">-0.05</td>
+      <td>+0.05</td>
+      <td>+0.06</td>
+      <td class="hl-green">-0.01</td>
+      <td class="hl-green">-0.06</td>
+      <td style="font-size:12px;">多空平衡，方向不明确</td>
+    </tr>
+    
+    <tr>
+      <td><strong>中单</strong></td>
+      <td>+0.15</td>
+      <td>+0.34</td>
+      <td class="hl-green">-0.19</td>
+      <td>+0.33</td>
+      <td>+0.17</td>
+      <td class="hl-red">+0.16</td>
+      <td class="hl-green">-0.03</td>
+      <td style="font-size:12px;">多空平衡，方向不明确</td>
+    </tr>
+    
+    <tr>
+      <td><strong>小单</strong></td>
+      <td>+0.31</td>
+      <td>+0.41</td>
+      <td class="hl-green">-0.10</td>
+      <td>+0.49</td>
+      <td>+0.29</td>
+      <td class="hl-red">+0.20</td>
+      <td class="hl-red">+0.10</td>
+      <td style="font-size:12px;">多空平衡，方向不明确</td>
+    </tr>
+    
+  </table>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:4px;">主动净合计: <strong><span class="hl-green">-0.37亿</span></strong> | 被动净合计: <strong><span class="hl-red">0.36亿</span></strong> | 主动卖出+被动买入对冲，资金博弈激烈</p>
+
+  <div class="section-title"><span class="icon">🧩</span> 筹码分布</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>指标</th><th>数据</th></tr>
+    
+    <tr><td>主力控盘比例</td><td><strong>14.35%</strong>（低控盘）</td></tr>
+    
+    <tr><td>平均成本</td><td>15.22元</td></tr>
+    
+    <tr><td>集中度90</td><td>23.6（相对分散）</td></tr>
+    
+    <tr><td>70%成本区间</td><td>14.58~17.19（现价14.84位于区间下沿）</td></tr>
+    
+    <tr><td>获利比例</td><td>21.3%（套牢78.8%）</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">💳</span> 融资融券</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>指标</th><th>数据</th><th>态度</th></tr>
+    
+    <tr><td>融资余额</td><td>5.35亿</td><td>极高危（8.37%）</td></tr>
+    
+    <tr><td>融资余额/流通市值</td><td><span class="hl-red"><strong>8.37%</strong></span></td><td>极高危</td></tr>
+    
+    <tr><td>融资净买入</td><td><span class="hl-green">-0.13亿</span></td><td>流出</td></tr>
+    
+    <tr><td>融券余额</td><td>0.00亿</td><td>低</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">🏢</span> 机构吸筹判断</div>
+  <ul class="checklist">
+    
+    <li>📉 <strong>-1.46%下跌</strong>，振幅2.12%，探14.68冲15.00收14.84（缩量，量比0.50）</li>
+    
+    <li>❌ 主力资金流向-0.08亿净流出，主力减仓-5.38%</li>
+    
+    <li>❌ 特大-0.01/大单-0.07亿净买入额口径净流出</li>
+    
+    <li>🔄 散户+24.10流入（散户接盘）</li>
+    
+    <li>💰 杠杆8.37%极高危，融资-0.13亿流出</li>
+    
+    <li>🏢 股东180,350户(较上期-58.11%集中) | 公告2026-10-27</li>
+    
+    <li>🏦 北向持股3.73%（深股通）</li>
+    
+    <li><strong>解读：</strong>收盘14.84 -1.46%，探14.68冲15.00收14.84（量比0.50、成交1.41亿），主力增仓-5.38%+主力资金流向-0.08亿净流出，特大-0.01/大单-0.07亿，散户+24.10。盘中冲高15.00后回落，留上影、盘中下探14.68后回升。获利21.3%套牢78.8%。杠杆8.37%极高危。现价14.84位于70%成本区间(14.58~17.19)下沿，下方支撑14.68(今低)/14.58(70%下沿)，上方压力15.00(今高)/14.85(MA5)。</li>
+    
+  </ul>
+
+  <div class="section-title"><span class="icon">📐</span> 动态估值</div>
+  <ul class="checklist">
+    
+    <li><strong>PE（TTM）：</strong>32.08倍</li>
+    
+    <li><strong>动态PE：</strong>31.83倍</li>
+    
+    <li><strong>PB：</strong>3.09倍</li>
+    
+    <li><strong>机构控盘：</strong>14.35%（低控盘）</li>
+    
+    <li><strong>流通市值：</strong>63.90亿</li>
+    
+    <li><strong>定位：</strong>面板显示，大尺寸TV面板主力厂商。</li>
+    
+  </ul>
+
+  <div class="section-title"><span class="icon">🔮</span> 走势研判</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:6px;"><strong>中长线：</strong>面板显示，大尺寸TV面板主力厂商。</p>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:10px;"><strong>短线：</strong><span class="hl-green"><strong>-1.46%（主力-0.08亿净流出+减仓-5.38%，散户+24.10）</strong></span> -1.46%，缩量(量比0.50)，收14.84探14.68冲15.00。跌破MA5(14.85)/MA10(14.87)/MA20(15.05)/MA30(15.49)/MA60(17.65)，均线空头排列。杠杆8.37%极高危。下方14.68(今低)/14.58(70%下沿)，上方15.00(今高)/14.85(MA5)。</p>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>方向</th><th>价位</th><th>依据</th></tr>
+    
+    <tr><td class="hl-green"><span class="hl-red">支撑位</span></td><td><strong>14.68</strong></td><td>今日低点</td></tr>
+    
+    <tr><td class="hl-green"><span class="hl-red">中支撑</span></td><td>14.58</td><td>70%下沿</td></tr>
+    
+    <tr><td class="hl-red"><span class="hl-green">压力位</span></td><td><strong>15.00</strong></td><td>今日高点</td></tr>
+    
+    <tr><td class="hl-red"><span class="hl-green">关键压力</span></td><td>14.85</td><td>MA5</td></tr>
+    
+  </table>
+  </div>
+  <div class="judge-boxdown">
+    <p><strong>核心判断：</strong>📉 <strong>-1.46%（主力-0.08亿净流出+减仓-5.38%，散户+24.10流入，杠杆8.37%极高危）</strong>收14.84探14.68冲15.00，缩量(量比0.50)。跌破MA5(14.85)/MA10(14.87)/MA20(15.05)/MA30(15.49)/MA60(17.65)，均线空头排列。下方14.68/14.58支撑，上方15.00/14.85压力。</p>
+  </div>
+</div>
+
+<hr class="sep hr-sep">
+
+
+<!-- ════════════════ 9️⃣ 珂玛科技 301611 ════════════════ -->
+<div class="card" data-direction="up" id="kema">
+  <div class="card-header">
+    <div>
+      <span class="stock-name">珂玛科技 <span class="stock-code">301611 · 创业板</span></span>
+      
+      <span class="stock-tag tag-long" style="margin-left:8px;">半导体零部件</span>
+      
+    </div>
+    <span class="dir dir-up">📈 +5.59%（站上MA5(68.94)…）</span>
+  </div>
+
+  <div class="section-title"><span class="icon">⚡</span> 快览（行情数据）</div>
+  <div class="kuailan-grid">
+    <div class="kuailan-item"><strong>📊 收盘</strong><br> <span class="hl-red">71.16元 <strong>+5.59%</strong></span> 📈</div>
+    <div class="kuailan-item"><strong>📌 开盘</strong><br> —</div>
+    <div class="kuailan-item"><strong>📈 盘中</strong><br> 收盘71.16 +5.59%上涨，探66.50冲72.33收71.16（量比1.19平量、成交9.47亿），主力增仓+10.06%+主力资金流向+0.95亿净流入，特大+0.30/大单+0.61亿净流入，散户-212.34流出</div>
+    <div class="kuailan-item"><strong>💥 振幅</strong><br> 8.65%</div>
+    <div class="kuailan-item"><strong>💰 成交额</strong><br> <strong>9.47亿</strong></div>
+    <div class="kuailan-item"><strong>📏 量比</strong><br> <strong>1.19 平量</strong></div>
+    <div class="kuailan-item"><strong>🔄 换手率</strong><br> 9.21%<br><span style="font-size:11px;color:var(--muted);">—</span></div>
+    <div class="kuailan-item kuailan-ma"><strong>📐 均线系统</strong><br> 收71.16 &gt; MA5 68.94 &gt; MA10 67.15 &gt; MA20 65.10 &gt; MA30 64.87，低于MA60 73.02<br><span class="hl-red">收盘71.16 +5.59%上涨，探66.50冲72.33收71.16（量比1.19平量、成交9.47亿），主力增仓+10.06%+主力资金流向+0.95亿净流入，特大+0.30/大单+0.61亿净流入，散户-212.34流出，站上MA5(68.94)/MA10(67.15)/MA20(65.10)/MA30(64.87)，低于MA60(73.02)</span></div>
+    <div class="kuailan-item kuailan-ma"><strong>⚙️ 技术指标（MA5偏离+BOLL）</strong><br> <strong>MA5偏离 <span class="hl-red">+3.22%</span></strong>（收于MA5上方）<br>BOLL 中轨≈MA20 65.10<br><span class="hl-red">盘中冲高72.33后回落收71.16，留上影，盘中下探66.50后大幅回升，站上MA5上方3.22%。</span></div>
+  </div>
+
+  <div class="section-title"><span class="icon">💰</span> 主力资金</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>维度（Level-2）</th><th>金额</th><th>信号</th><th>解读</th></tr>
+    
+    <tr><td>特大单净买入额</td><td><span class="hl-red"><strong>+0.30亿 ✅</strong></span></td><td><span class="hl-red">✅ 净流入</span></td><td>特大单净买入额净流入0.30亿</td></tr>
+    
+    <tr><td>大单净买入额</td><td><span class="hl-red"><strong>+0.61亿 ✅</strong></span></td><td><span class="hl-red">✅ 净流入</span></td><td>大单净买入额净流入0.61亿</td></tr>
+    
+    <tr><td>主力资金流向</td><td><span class="hl-red"><strong>+0.95亿 ✅</strong></span></td><td><span class="hl-red">✅ 净流入</span></td><td>主力资金流向净流入0.95亿</td></tr>
+    
+    <tr><td>主力增仓占比</td><td><span class="hl-red"><strong>+10.06% ✅</strong></span></td><td><span class="hl-red">✅ 增仓</span></td><td>主力增仓10.06%</td></tr>
+    
+    <tr><td>散户指数</td><td><span class="hl-red"><strong>-212.34</strong></span></td><td><span class="hl-red">🔄 流出</span></td><td>散户流出</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">🔍</span> 资金流向主动/被动逐档拆解</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>档位</th><th>主动买入</th><th>主动卖出</th><th>主动净额</th><th>被动买入</th><th>被动卖出</th><th>被动净额</th><th>单档合计</th><th>意图</th></tr>
+    
+    <tr>
+      <td><strong>特大单</strong></td>
+      <td>+1.03</td>
+      <td>+0.34</td>
+      <td class="hl-red">+0.69</td>
+      <td>+0.33</td>
+      <td>+0.72</td>
+      <td class="hl-green">-0.39</td>
+      <td class="hl-red">+0.30</td>
+      <td style="font-size:12px;">主动买入为主，进攻意图明显</td>
+    </tr>
+    
+    <tr>
+      <td><strong>大单</strong></td>
+      <td>+0.76</td>
+      <td>+0.49</td>
+      <td class="hl-red">+0.26</td>
+      <td>+0.69</td>
+      <td>+0.64</td>
+      <td class="hl-red">+0.05</td>
+      <td class="hl-red">+0.31</td>
+      <td style="font-size:12px;">多空平衡，方向不明确</td>
+    </tr>
+    
+    <tr>
+      <td><strong>中单</strong></td>
+      <td>+1.40</td>
+      <td>+1.14</td>
+      <td class="hl-red">+0.26</td>
+      <td>+1.30</td>
+      <td>+1.33</td>
+      <td class="hl-green">-0.03</td>
+      <td class="hl-red">+0.23</td>
+      <td style="font-size:12px;">多空平衡，方向不明确</td>
+    </tr>
+    
+    <tr>
+      <td><strong>小单</strong></td>
+      <td>+2.14</td>
+      <td>+2.16</td>
+      <td class="hl-green">-0.02</td>
+      <td>+1.82</td>
+      <td>+2.64</td>
+      <td class="hl-green">-0.83</td>
+      <td class="hl-green">-0.85</td>
+      <td style="font-size:12px;">被动派发为主，挂单卖出</td>
+    </tr>
+    
+  </table>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:4px;">主动净合计: <strong><span class="hl-red">1.19亿</span></strong> | 被动净合计: <strong><span class="hl-green">-1.20亿</span></strong> | 主动买入+被动卖出对冲，有资金主动做多</p>
+
+  <div class="section-title"><span class="icon">🧩</span> 筹码分布</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>指标</th><th>数据</th></tr>
+    
+    <tr><td>主力控盘比例</td><td><strong>29.63%</strong>（中控盘）</td></tr>
+    
+    <tr><td>平均成本</td><td>65.49元</td></tr>
+    
+    <tr><td>集中度90</td><td>12.3（相对集中）</td></tr>
+    
+    <tr><td>70%成本区间</td><td>61.60~71.20（现价71.16位于区间上沿）</td></tr>
+    
+    <tr><td>获利比例</td><td>81.6%（套牢18.4%）</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">💳</span> 融资融券</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>指标</th><th>数据</th><th>态度</th></tr>
+    
+    <tr><td>融资余额</td><td>3.51亿</td><td>适度（3.36%）</td></tr>
+    
+    <tr><td>融资余额/流通市值</td><td><span class="hl-green"><strong>3.36%</strong></span></td><td>适度</td></tr>
+    
+    <tr><td>融资净买入</td><td><span class="hl-green">-0.05亿</span></td><td>流出</td></tr>
+    
+    <tr><td>融券余额</td><td>0.06亿</td><td>低</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">🏢</span> 机构吸筹判断</div>
+  <ul class="checklist">
+    
+    <li>📈 <strong>+5.59%上涨</strong>，振幅8.65%，探66.50冲72.33收71.16（平量，量比1.19）</li>
+    
+    <li>✅ 主力资金流向+0.95亿净流入，主力增仓+10.06%</li>
+    
+    <li>✅ 特大+0.30/大单+0.61亿净买入额口径净流入</li>
+    
+    <li>🔄 散户-212.34流出（散户离场）</li>
+    
+    <li>💰 杠杆3.36%适度，融资-0.05亿流出</li>
+    
+    <li>🏢 股东35,587户(较上期-2.75%集中) | 公告2026-10-27</li>
+    
+    <li>🏦 北向持股3.33%（深股通）</li>
+    
+    <li><strong>解读：</strong>收盘71.16 +5.59%，探66.50冲72.33收71.16（量比1.19、成交9.47亿），主力增仓+10.06%+主力资金流向+0.95亿净流入，特大+0.30/大单+0.61亿，散户-212.34。盘中冲高72.33后回落，留上影、盘中下探66.50后大幅回升。获利81.6%套牢18.4%。杠杆3.36%适度。现价71.16位于70%成本区间(61.60~71.20)上沿，下方支撑66.50(今低)/65.10(MA20)，上方压力72.33(今高)/73.02(MA60)。</li>
+    
+  </ul>
+
+  <div class="section-title"><span class="icon">📐</span> 动态估值</div>
+  <ul class="checklist">
+    
+    <li><strong>PE（TTM）：</strong>158.30倍</li>
+    
+    <li><strong>动态PE：</strong>153.67倍</li>
+    
+    <li><strong>PB：</strong>16.23倍</li>
+    
+    <li><strong>机构控盘：</strong>29.63%（中控盘）</li>
+    
+    <li><strong>流通市值：</strong>104.31亿</li>
+    
+    <li><strong>定位：</strong>半导体陶瓷零部件国产替代标的。</li>
+    
+  </ul>
+
+  <div class="section-title"><span class="icon">🔮</span> 走势研判</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:6px;"><strong>中长线：</strong>半导体陶瓷零部件国产替代标的。</p>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:10px;"><strong>短线：</strong><span class="hl-red"><strong>+5.59%（主力+0.95亿净流入+增仓+10.06%，散户-212.34）</strong></span> +5.59%，平量(量比1.19)，收71.16探66.50冲72.33。站上MA5(68.94)/MA10(67.15)/MA20(65.10)/MA30(64.87)，低于MA60(73.02)。杠杆3.36%适度。下方66.50(今低)/65.10(MA20)，上方72.33(今高)/73.02(MA60)。</p>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>方向</th><th>价位</th><th>依据</th></tr>
+    
+    <tr><td class="hl-green"><span class="hl-red">支撑位</span></td><td><strong>66.50</strong></td><td>今日低点</td></tr>
+    
+    <tr><td class="hl-green"><span class="hl-red">中支撑</span></td><td>65.10</td><td>MA20</td></tr>
+    
+    <tr><td class="hl-red"><span class="hl-green">压力位</span></td><td><strong>72.33</strong></td><td>今日高点</td></tr>
+    
+    <tr><td class="hl-red"><span class="hl-green">关键压力</span></td><td>73.02</td><td>MA60</td></tr>
+    
+  </table>
+  </div>
+  <div class="judge-boxup">
+    <p><strong>核心判断：</strong>📈 <strong>+5.59%（主力+0.95亿净流入+增仓+10.06%，散户-212.34流出，杠杆3.36%适度）</strong>收71.16探66.50冲72.33，平量(量比1.19)。站上MA5(68.94)/MA10(67.15)/MA20(65.10)/MA30(64.87)，低于MA60(73.02)。下方66.50/65.10支撑，上方72.33/73.02压力。</p>
+  </div>
+</div>
+
+<hr class="sep hr-sep">
+
+
+<!-- ════════════════ 🔟 长鑫科技 688825 ════════════════ -->
+<div class="card" data-direction="up" id="changxin">
+  <div class="card-header">
+    <div>
+      <span class="stock-name">长鑫科技 <span class="stock-code">688825 · 科创板</span></span>
+      
+      <span class="stock-tag tag-long" style="margin-left:8px;">存储芯片</span>
+      
+    </div>
+    <span class="dir dir-up">📈 +2.51%（站上MA5(39.64)…）</span>
+  </div>
+
+  <div class="section-title"><span class="icon">⚡</span> 快览（行情数据）</div>
+  <div class="kuailan-grid">
+    <div class="kuailan-item"><strong>📊 收盘</strong><br> <span class="hl-red">40.90元 <strong>+2.51%</strong></span> 📈</div>
+    <div class="kuailan-item"><strong>📌 开盘</strong><br> —</div>
+    <div class="kuailan-item"><strong>📈 盘中</strong><br> 收盘40.90 +2.51%上涨，探39.16冲41.33收40.90（量比1.00平量、成交122.69亿），主力增仓+12.63%+主力资金流向+15.50亿净流入，特大+8.31/大单+7.64亿净流入，散户+17.01流入</div>
+    <div class="kuailan-item"><strong>💥 振幅</strong><br> 5.44%</div>
+    <div class="kuailan-item"><strong>💰 成交额</strong><br> <strong>122.69亿</strong></div>
+    <div class="kuailan-item"><strong>📏 量比</strong><br> <strong>1.00 平量</strong></div>
+    <div class="kuailan-item"><strong>🔄 换手率</strong><br> 6.76%<br><span style="font-size:11px;color:var(--muted);">—</span></div>
+    <div class="kuailan-item kuailan-ma"><strong>📐 均线系统</strong><br> 收40.90 &gt; MA5 39.64 &gt; MA30 39.06 &gt; MA10 38.64 &gt; MA20 37.86，低于MA60 44.60<br><span class="hl-red">收盘40.90 +2.51%上涨，探39.16冲41.33收40.90（量比1.00平量、成交122.69亿），主力增仓+12.63%+主力资金流向+15.50亿净流入，特大+8.31/大单+7.64亿净流入，散户+17.01流入，站上MA5(39.64)/MA30(39.06)/MA10(38.64)/MA20(37.86)，低于MA60(44.60)</span></div>
+    <div class="kuailan-item kuailan-ma"><strong>⚙️ 技术指标（MA5偏离+BOLL）</strong><br> <strong>MA5偏离 <span class="hl-red">+3.18%</span></strong>（收于MA5上方）<br>BOLL 中轨≈MA20 37.86<br><span class="hl-red">盘中冲高41.33后回落收40.90，留上影，盘中下探39.16后大幅回升，站于MA5上方3.18%。</span></div>
+  </div>
+
+  <div class="section-title"><span class="icon">💰</span> 主力资金</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>维度（Level-2）</th><th>金额</th><th>信号</th><th>解读</th></tr>
+    
+    <tr><td>特大单净买入额</td><td><span class="hl-red"><strong>+8.31亿 ✅</strong></span></td><td><span class="hl-red">✅ 净流入</span></td><td>特大单净买入额净流入8.31亿</td></tr>
+    
+    <tr><td>大单净买入额</td><td><span class="hl-red"><strong>+7.64亿 ✅</strong></span></td><td><span class="hl-red">✅ 净流入</span></td><td>大单净买入额净流入7.64亿</td></tr>
+    
+    <tr><td>主力资金流向</td><td><span class="hl-red"><strong>+15.50亿 ✅</strong></span></td><td><span class="hl-red">✅ 净流入</span></td><td>主力资金流向净流入15.50亿</td></tr>
+    
+    <tr><td>主力增仓占比</td><td><span class="hl-red"><strong>+12.63% ✅</strong></span></td><td><span class="hl-red">✅ 增仓</span></td><td>主力增仓12.63%</td></tr>
+    
+    <tr><td>散户指数</td><td><span class="hl-red"><strong>+17.01</strong></span></td><td><span class="hl-red">🔄 流入</span></td><td>散户流入</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">🔍</span> 资金流向主动/被动逐档拆解</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>档位</th><th>主动买入</th><th>主动卖出</th><th>主动净额</th><th>被动买入</th><th>被动卖出</th><th>被动净额</th><th>单档合计</th><th>意图</th></tr>
+    
+    <tr>
+      <td><strong>特大单</strong></td>
+      <td>+36.23</td>
+      <td>+21.95</td>
+      <td class="hl-red">+14.28</td>
+      <td>+15.79</td>
+      <td>+21.76</td>
+      <td class="hl-green">-5.97</td>
+      <td class="hl-red">+8.31</td>
+      <td style="font-size:12px;">主动买入为主，进攻意图明显</td>
+    </tr>
+    
+    <tr>
+      <td><strong>大单</strong></td>
+      <td>+10.66</td>
+      <td>+9.44</td>
+      <td class="hl-red">+1.22</td>
+      <td>+11.34</td>
+      <td>+13.23</td>
+      <td class="hl-green">-1.89</td>
+      <td class="hl-green">-0.67</td>
+      <td style="font-size:12px;">主动买入为主，进攻意图明显</td>
+    </tr>
+    
+    <tr>
+      <td><strong>中单</strong></td>
+      <td>+12.97</td>
+      <td>+11.02</td>
+      <td class="hl-red">+1.95</td>
+      <td>+15.56</td>
+      <td>+15.87</td>
+      <td class="hl-green">-0.32</td>
+      <td class="hl-red">+1.63</td>
+      <td style="font-size:12px;">主动买入为主，进攻意图明显</td>
+    </tr>
+    
+    <tr>
+      <td><strong>小单</strong></td>
+      <td>+10.00</td>
+      <td>+10.42</td>
+      <td class="hl-green">-0.42</td>
+      <td>+10.15</td>
+      <td>+19.00</td>
+      <td class="hl-green">-8.86</td>
+      <td class="hl-green">-9.27</td>
+      <td style="font-size:12px;">被动派发为主，挂单卖出</td>
+    </tr>
+    
+  </table>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:4px;">主动净合计: <strong><span class="hl-red">17.03亿</span></strong> | 被动净合计: <strong><span class="hl-green">-17.04亿</span></strong> | 主动买入+被动卖出对冲，有资金主动做多</p>
+
+  <div class="section-title"><span class="icon">🧩</span> 筹码分布</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>指标</th><th>数据</th></tr>
+    
+    <tr><td>主力控盘比例</td><td><strong>60.33%</strong>（高控盘）</td></tr>
+    
+    <tr><td>平均成本</td><td>38.00元</td></tr>
+    
+    <tr><td>集中度90</td><td>11.5（高度集中）</td></tr>
+    
+    <tr><td>70%成本区间</td><td>36.01~40.95（现价40.90位于区间上沿）</td></tr>
+    
+    <tr><td>获利比例</td><td>83.6%（套牢16.4%）</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">💳</span> 融资融券</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>指标</th><th>数据</th><th>态度</th></tr>
+    
+    <tr><td>融资余额</td><td>84.90亿</td><td>偏高（4.61%）</td></tr>
+    
+    <tr><td>融资余额/流通市值</td><td><span class="hl-red"><strong>4.61%</strong></span></td><td>偏高</td></tr>
+    
+    <tr><td>融资净买入</td><td><span class="hl-red">+1.02亿</span></td><td>流入</td></tr>
+    
+    <tr><td>融券余额</td><td>0.00亿</td><td>低</td></tr>
+    
+  </table>
+  </div>
+
+  <div class="section-title"><span class="icon">🏢</span> 机构吸筹判断</div>
+  <ul class="checklist">
+    
+    <li>📈 <strong>+2.51%上涨</strong>，振幅5.44%，探39.16冲41.33收40.90（平量，量比1.00）</li>
+    
+    <li>✅ 主力资金流向+15.50亿净流入，主力增仓+12.63%</li>
+    
+    <li>✅ 特大+8.31/大单+7.64亿净买入额口径净流入</li>
+    
+    <li>🔄 散户+17.01流入（散户跟风）</li>
+    
+    <li>💰 杠杆4.61%偏高，融资+1.02亿流入</li>
+    
+    <li>🏢 股东794,770户(较上期-77.01%集中) | 公告2026-10-31</li>
+    
+    <li>🏦 北向数据缺失</li>
+    
+    <li><strong>解读：</strong>收盘40.90 +2.51%，探39.16冲41.33收40.90（量比1.00、成交122.69亿），主力增仓+12.63%+主力资金流向+15.50亿净流入，特大+8.31/大单+7.64亿，散户+17.01。盘中冲高41.33后回落，留上影、盘中下探39.16后大幅回升。获利83.6%套牢16.4%。杠杆4.61%偏高。现价40.90位于70%成本区间(36.01~40.95)上沿，下方支撑39.16(今低)/37.86(MA20)，上方压力41.33(今高)/44.60(MA60)。</li>
+    
+  </ul>
+
+  <div class="section-title"><span class="icon">📐</span> 动态估值</div>
+  <ul class="checklist">
+    
+    <li><strong>PE（TTM）：</strong>19.95倍</li>
+    
+    <li><strong>动态PE：</strong>15.77倍</li>
+    
+    <li><strong>PB：</strong>10.81倍</li>
+    
+    <li><strong>机构控盘：</strong>60.33%（高控盘）</li>
+    
+    <li><strong>流通市值：</strong>1841.74亿</li>
+    
+    <li><strong>定位：</strong>DRAM国产龙头，存储周期核心标的。</li>
+    
+  </ul>
+
+  <div class="section-title"><span class="icon">🔮</span> 走势研判</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:6px;"><strong>中长线：</strong>DRAM国产龙头，存储周期核心标的。</p>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:10px;"><strong>短线：</strong><span class="hl-red"><strong>+2.51%（主力+15.50亿净流入+增仓+12.63%，散户+17.01）</strong></span> +2.51%，平量(量比1.00)，收40.90探39.16冲41.33。站上MA5(39.64)/MA30(39.06)/MA10(38.64)/MA20(37.86)，低于MA60(44.60)。杠杆4.61%偏高。下方39.16(今低)/37.86(MA20)，上方41.33(今高)/44.60(MA60)。</p>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>方向</th><th>价位</th><th>依据</th></tr>
+    
+    <tr><td class="hl-green"><span class="hl-red">支撑位</span></td><td><strong>39.16</strong></td><td>今日低点</td></tr>
+    
+    <tr><td class="hl-green"><span class="hl-red">中支撑</span></td><td>37.86</td><td>MA20</td></tr>
+    
+    <tr><td class="hl-red"><span class="hl-green">压力位</span></td><td><strong>41.33</strong></td><td>今日高点</td></tr>
+    
+    <tr><td class="hl-red"><span class="hl-green">关键压力</span></td><td>44.60</td><td>MA60</td></tr>
+    
+  </table>
+  </div>
+  <div class="judge-boxup">
+    <p><strong>核心判断：</strong>📈 <strong>+2.51%（主力+15.50亿净流入+增仓+12.63%，散户+17.01流入，杠杆4.61%偏高）</strong>收40.90探39.16冲41.33，平量(量比1.00)。站上MA5(39.64)/MA30(39.06)/MA10(38.64)/MA20(37.86)，低于MA60(44.60)。下方39.16/37.86支撑，上方41.33/44.60压力。</p>
+  </div>
+</div>
+
+
+
+<!-- ════════════ 汇总表 ════════════ -->
+<div class="card" data-direction="summary" id="summary" style="margin-bottom:6px;">
+  <div class="card-header">
+    <span class="stock-name">📋 走势研判汇总表</span>
+  </div>
+  <div class="table-wrap">
+  <table class="summary-table">
+    <thead>
+      <tr>
+        <th>股票</th>
+        <th>预期方向</th>
+        <th>支撑位</th>
+        <th>压力位</th>
+        <th>关键量能信号</th>
+        <th>核心逻辑</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td class="tl"><strong>珂玛科技</strong></td>
+        <td><span class="hl-red">📈 +5.59%（主力+0.95亿净流入+增仓+10.06%，散户-212.34流出，杠杆3.36%适度）</span></td>
+        <td>支撑 66.50(今低) / 65.10(MA20)</td>
+        <td>压力 72.33(今高) / 73.02(MA60)</td>
+        <td>量比1.19 平量·换手9.21%</td>
+        <td>+5.59%，探66.50冲72.33收71.16（量比1.19平量、成交9.47亿），主力+0.95亿净流入+增仓+10.06%（特大+0.30/大单+0.61亿）+散户-212.34流出。杠杆3.36%适度。获利盘81.6%。下方66.50(今低)/65.10(MA20)支撑，上方72.33(今高)/73.02(MA60)压力。</td>
+      </tr>
+      
+      <tr>
+        <td class="tl"><strong>长鑫科技</strong></td>
+        <td><span class="hl-red">📈 +2.51%（主力+15.50亿净流入+增仓+12.63%，散户+17.01流入，杠杆4.61%偏高）</span></td>
+        <td>支撑 39.16(今低) / 37.86(MA20)</td>
+        <td>压力 41.33(今高) / 44.60(MA60)</td>
+        <td>量比1.00 平量·换手6.76%</td>
+        <td>+2.51%，探39.16冲41.33收40.90（量比1.00平量、成交122.69亿），主力+15.50亿净流入+增仓+12.63%（特大+8.31/大单+7.64亿）+散户+17.01流入。杠杆4.61%偏高。获利盘83.6%。下方39.16(今低)/37.86(MA20)支撑，上方41.33(今高)/44.60(MA60)压力。</td>
+      </tr>
+      
+      <tr>
+        <td class="tl"><strong>澜起科技</strong></td>
+        <td><span class="hl-red">📈 +0.90%（主力+1.89亿净流入+增仓+5.32%，散户-80.34流出，杠杆4.74%偏高）</span></td>
+        <td>支撑 142.05(今低) / 135.36(70%下沿)</td>
+        <td>压力 146.91(今高) / 146.09(MA5)</td>
+        <td>量比0.82 缩量·换手2.15%</td>
+        <td>+0.90%，探142.05冲146.91收145.90（量比0.82缩量、成交35.56亿），主力+1.89亿净流入+增仓+5.32%（特大+0.02/大单+0.61亿）+散户-80.34流出。杠杆4.74%偏高。获利盘30.0%。下方142.05(今低)/135.36(70%下沿)支撑，上方146.91(今高)/146.09(MA5)压力。</td>
+      </tr>
+      
+      <tr>
+        <td class="tl"><strong>大为股份</strong></td>
+        <td><span class="hl-red">📈 +0.83%（主力+0.07亿净流入+增仓+2.50%，散户-7.93流出，杠杆2.73%适度）</span></td>
+        <td>支撑 19.99(今低) / 19.50(70%下沿)</td>
+        <td>压力 20.81(今高) / 23.19(MA60)</td>
+        <td>量比0.76 缩量·换手6.48%</td>
+        <td>+0.83%，探19.99冲20.81收20.53（量比0.76缩量、成交2.74亿），主力+0.07亿净流入+增仓+2.50%（特大+0.02/大单+0.03亿）+散户-7.93流出。杠杆2.73%适度。获利盘53.7%。下方19.99(今低)/19.50(70%下沿)支撑，上方20.81(今高)/23.19(MA60)压力。</td>
+      </tr>
+      
+      <tr>
+        <td class="tl"><strong>鼎龙股份</strong></td>
+        <td><span class="hl-red">📈 +0.19%（主力+0.45亿净流入+增仓+4.57%，散户-21.05流出，杠杆3.33%适度）</span></td>
+        <td>支撑 63.20(今低) / 60.74(MA20)</td>
+        <td>压力 65.26(今高) / 69.68(70%上沿)</td>
+        <td>量比0.59 缩量·换手2.07%</td>
+        <td>+0.19%，探63.20冲65.26收64.47（量比0.59缩量、成交9.93亿），主力+0.45亿净流入+增仓+4.57%（特大+0.24/大单+0.32亿）+散户-21.05流出。杠杆3.33%适度。获利盘58.4%。下方63.20(今低)/60.74(MA20)支撑，上方65.26(今高)/69.68(70%上沿)压力。</td>
+      </tr>
+      
+      <tr>
+        <td class="tl"><strong>中微公司</strong></td>
+        <td><span class="hl-green">📉 -1.30%（主力+4.70亿净流入+增仓+8.71%，散户-74.92流出，杠杆1.60%安全）</span></td>
+        <td>支撑 263.51(今低) / 259.62(MA20)</td>
+        <td>压力 274.34(今高) / 280.73(MA60)</td>
+        <td>量比0.90 缩量·换手2.14%</td>
+        <td>-1.30%，探263.51冲274.34收267.49（量比0.90缩量、成交54.01亿），主力+4.70亿净流入+增仓+8.71%（特大-0.69/大单-0.15亿）+散户-74.92流出。杠杆1.60%安全。获利盘44.4%。下方263.51(今低)/259.62(MA20)支撑，上方274.34(今高)/280.73(MA60)压力。</td>
+      </tr>
+      
+      <tr>
+        <td class="tl"><strong>惠科股份</strong></td>
+        <td><span class="hl-green">📉 -1.46%（主力-0.08亿净流出+减仓-5.38%，散户+24.10流入，杠杆8.37%极高危）</span></td>
+        <td>支撑 14.68(今低) / 14.58(70%下沿)</td>
+        <td>压力 15.00(今高) / 14.85(MA5)</td>
+        <td>量比0.50 缩量·换手2.20%</td>
+        <td>-1.46%，探14.68冲15.00收14.84（量比0.50缩量、成交1.41亿），主力-0.08亿净流出+减仓-5.38%（特大-0.01/大单-0.07亿）+散户+24.10流入。杠杆8.37%极高危。获利盘21.3%。下方14.68(今低)/14.58(70%下沿)支撑，上方15.00(今高)/14.85(MA5)压力。</td>
+      </tr>
+      
+      <tr>
+        <td class="tl"><strong>兆易创新</strong></td>
+        <td><span class="hl-green">📉 -1.46%（主力-0.77亿净流出+减仓-1.62%，散户+54.78流入，杠杆8.26%极高危）</span></td>
+        <td>支撑 219.68(今低) / 214.76(70%下沿)</td>
+        <td>压力 226.85(今高) / 227.87(MA5)</td>
+        <td>量比0.55 缩量·换手3.19%</td>
+        <td>-1.46%，探219.68冲226.85收222.38（量比0.55缩量、成交47.72亿），主力-0.77亿净流出+减仓-1.62%（特大-1.67/大单-2.19亿）+散户+54.78流入。杠杆8.26%极高危。获利盘29.2%。下方219.68(今低)/214.76(70%下沿)支撑，上方226.85(今高)/227.87(MA5)压力。</td>
+      </tr>
+      
+      <tr>
+        <td class="tl"><strong>兆易H股</strong></td>
+        <td><span class="hl-green">📉 -2.84%（H股跟跌，主力-0.77亿净流出+减仓-1.62%，参考A股）</span></td>
+        <td>支撑 14.09(今低) / 13.60(测算支撑)</td>
+        <td>压力 14.90(今高) / 14.79(MA5)</td>
+        <td>量比0.56 缩量·换手3.09%</td>
+        <td>-2.84%，探14.09冲14.90收14.35（量比0.56缩量、成交0.90亿），跌破全部均线，A/H同步走弱。下方14.09(今低)/13.60(测算支撑)支撑，上方14.90(今高)/14.79(MA5)压力。</td>
+      </tr>
+      
+      <tr>
+        <td class="tl"><strong>华阳国际</strong></td>
+        <td><span class="hl-green">📉 -2.84%（主力-0.02亿净流出+减仓-2.97%，散户+15.13流入，无两融）</span></td>
+        <td>支撑 10.12(今低) / 10.15(70%下沿)</td>
+        <td>压力 10.59(今高) / 10.46(MA5)</td>
+        <td>量比0.70 缩量·换手3.89%</td>
+        <td>-2.84%，探10.12冲10.59收10.26（量比0.70缩量、成交0.61亿），主力-0.02亿净流出+减仓-2.97%（特大-0.02/大单-0.04亿）+散户+15.13流入。无两融。获利盘22.5%。下方10.12(今低)/10.15(70%下沿)支撑，上方10.59(今高)/10.46(MA5)压力。</td>
+      </tr>
+      
+    </tbody>
+  </table>
+  </div>
+
+  <div class="judge-box" style="margin-top:14px;">
+    <div class="cmp-body" style="margin:0;font-size:13px!important;line-height:1.7!important;font-family:'HarmonyOS Sans SC','PingFang SC','Microsoft YaHei',sans-serif;">
+    <strong>横向对比</strong><br>
+    <strong>今日（12/09）涨跌幅排序（涨幅大→小）：</strong>
+珂玛科技<span class="hl-red">+5.59%</span> → 长鑫科技<span class="hl-red">+2.51%</span> → 澜起科技<span class="hl-red">+0.90%</span> → 大为股份<span class="hl-red">+0.83%</span> → 鼎龙股份<span class="hl-red">+0.19%</span> → 中微公司<span class="hl-green">-1.30%</span> → 惠科股份<span class="hl-green">-1.46%</span> → 兆易创新<span class="hl-green">-1.46%</span> → 兆易H股<span class="hl-green">-2.84%</span> → 华阳国际<span class="hl-green">-2.84%</span>
+<hr><strong>📉 4涨0平6跌（大盘走弱，兆易H股/华阳国际领跌）：</strong>大盘普跌（上证指数 3635.07 -0.12%、深证成指 10667.45 -0.94%、创业板指 2304.29 -1.35%、科创50 1381.00 +1.09%），本组4涨0平6跌，珂玛科技+5.59%领涨，兆易H股/华阳国际-2.84%领跌。
+<strong>🔻 领跌与逆势：</strong>领跌兆易H股-2.84%（量比0.56缩量）、华阳国际-2.84%（量比0.70）；逆势珂玛科技+5.59%（量比1.19平量，主力+0.95亿）。
+<strong>💡 关键观察：</strong>① 科创50逆势+1.09%，半导体设备/存储结构性强；② 主力净流入最猛长鑫科技+15.50亿；③ 主力净流出最重兆易创新-0.77亿；④ 高杠杆品种（惠科股份8.37%、兆易创新8.26%、兆易H股8.26%、澜起科技4.74%、长鑫科技4.61%）回调中风险放大，注意仓位。
+    </div>
+  </div>
+</div>
+
+</div>
+
+<!-- ════════════ 每日总结 ════════════ -->
+<div class="card" data-direction="daily-summary" id="daily-summary">
+  <div class="card-header">
+    <span class="stock-name">📄 每日总结报告</span>
+    <span style="font-size:12px;color:var(--muted);"></span>
+  </div>
+
+  <!-- 大盘概览 -->
+  <div class="section-title"><span class="icon">🏛️</span> 大盘概览</div>
+  <div class="table-wrap">
+  <table class="detail-table">
+    <tr><th>指数</th><th>收盘</th><th>涨跌</th><th>成交额</th></tr>
+    
+    <tr><td>上证指数</td><td>3635.07</td><td class="down"><span class="hl-green">-0.12%</span></td><td>6859亿</td></tr>
+    
+    <tr><td>深证成指</td><td>10667.45</td><td class="down"><span class="hl-green">-0.94%</span></td><td>7359亿</td></tr>
+    
+    <tr><td>创业板指</td><td>2304.29</td><td class="down"><span class="hl-green">-1.35%</span></td><td>3248亿</td></tr>
+    
+    <tr><td>科创50</td><td>1381.00</td><td class="up"><span class="hl-red">+1.09%</span></td><td>998亿</td></tr>
+    
+  </table>
+  </div>
+
+  <!-- 今日关键词卡片 -->
+  <div style="background:#f8f9fb;border-radius:8px;padding:12px 16px;margin:14px 0;font-size:13px;line-height:1.8;">
+    <strong style="font-size:14px;">🔑 今日关键词</strong>
+    <div style="margin-top:6px;">
+    
+    <div>• 📉 <strong>大盘普跌、科创逆势</strong>：上证指数 3635.07 -0.12%、深证成指 10667.45 -0.94%、创业板指 2304.29 -1.35%、科创50 1381.00 +1.09%</div>
+    
+    <div>• 📊 <strong>本组4涨0平6跌</strong>：珂玛科技+5.59%、长鑫科技+2.51%、澜起科技+0.90%、大为股份+0.83%、鼎龙股份+0.19%；中微公司-1.30%、惠科股份-1.46%、兆易创新-1.46%、兆易H股-2.84%、华阳国际-2.84%</div>
+    
+    <div>• 💸 <strong>主力资金：长鑫科技+15.50亿、中微公司+4.70亿、澜起科技+1.89亿、珂玛科技+0.95亿净流入；兆易创新-0.77亿、惠科股份-0.08亿、华阳国际-0.02亿净流出</strong></div>
+    
+    <div>• 🟢 <strong>散户流向分化</strong>：珂玛科技-212、澜起科技-80、中微公司-75、鼎龙股份-21、大为股份-8流出（散户离场）；兆易创新+55、惠科股份+24、长鑫科技+17、华阳国际+15流入（接盘）</div>
+    
+    <div>• 🔴 <strong>高杠杆风险</strong>：惠科股份8.37%、兆易创新8.26%、兆易H股8.26%、澜起科技4.74%、长鑫科技4.61%偏高/极高危，回调中跌幅放大，严格控制仓位</div>
+    
+    </div>
+  </div>
+
+  <!-- 总排名表 -->
+  <div class="section-title"><span class="icon">📈</span> 股票表现总排名（按跌幅↑排序）</div>
+  <div class="table-wrap">
+  <table class="summary-table">
+    <thead>
+      <tr>
+        <th>排名</th><th>股票</th><th>收盘</th><th>涨跌幅</th><th>主力净额</th><th>散户指数</th><th>换手率</th><th>资金评价</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td><strong>①</strong></td>
+        <td class="tl">珂玛科技</td>
+        <td>71.16</td>
+        <td class="up"><span class="hl-red">+5.59%</span></td>
+        <td class="up"><span class="hl-red">+0.95亿 ✅</span></td>
+        <td><span class="hl-red">-212 流出</span></td>
+        <td>9.21%</td>
+        <td>📈+5.59%，探66.50冲72.33收71.16（量比1.19平量、成交9.47亿），主力+0.95亿净流入+增仓+10.06%（特大+0.30/大单+0.61亿）+散户-212.34流出。杠杆3.36%适度。获利盘81.6%。下方66.50(今低)/65.10(MA20)支撑，上方72.33(今高)/73.02(MA60)压力。</td>
+      </tr>
+      
+      <tr>
+        <td><strong>②</strong></td>
+        <td class="tl">长鑫科技</td>
+        <td>40.90</td>
+        <td class="up"><span class="hl-red">+2.51%</span></td>
+        <td class="up"><span class="hl-red">+15.50亿 ✅</span></td>
+        <td><span class="hl-red">+17 流入</span></td>
+        <td>6.76%</td>
+        <td>📈+2.51%，探39.16冲41.33收40.90（量比1.00平量、成交122.69亿），主力+15.50亿净流入+增仓+12.63%（特大+8.31/大单+7.64亿）+散户+17.01流入。杠杆4.61%偏高。获利盘83.6%。下方39.16(今低)/37.86(MA20)支撑，上方41.33(今高)/44.60(MA60)压力。</td>
+      </tr>
+      
+      <tr>
+        <td><strong>③</strong></td>
+        <td class="tl">澜起科技</td>
+        <td>145.90</td>
+        <td class="up"><span class="hl-red">+0.90%</span></td>
+        <td class="up"><span class="hl-red">+1.89亿 ✅</span></td>
+        <td><span class="hl-red">-80 流出</span></td>
+        <td>2.15%</td>
+        <td>📈+0.90%，探142.05冲146.91收145.90（量比0.82缩量、成交35.56亿），主力+1.89亿净流入+增仓+5.32%（特大+0.02/大单+0.61亿）+散户-80.34流出。杠杆4.74%偏高。获利盘30.0%。下方142.05(今低)/135.36(70%下沿)支撑，上方146.91(今高)/146.09(MA5)压力。</td>
+      </tr>
+      
+      <tr>
+        <td><strong>④</strong></td>
+        <td class="tl">大为股份</td>
+        <td>20.53</td>
+        <td class="up"><span class="hl-red">+0.83%</span></td>
+        <td class="up"><span class="hl-red">+0.07亿 ✅</span></td>
+        <td><span class="hl-green">-8 流出</span></td>
+        <td>6.48%</td>
+        <td>📈+0.83%，探19.99冲20.81收20.53（量比0.76缩量、成交2.74亿），主力+0.07亿净流入+增仓+2.50%（特大+0.02/大单+0.03亿）+散户-7.93流出。杠杆2.73%适度。获利盘53.7%。下方19.99(今低)/19.50(70%下沿)支撑，上方20.81(今高)/23.19(MA60)压力。</td>
+      </tr>
+      
+      <tr>
+        <td><strong>⑤</strong></td>
+        <td class="tl">鼎龙股份</td>
+        <td>64.47</td>
+        <td class="up"><span class="hl-red">+0.19%</span></td>
+        <td class="up"><span class="hl-red">+0.45亿 ✅</span></td>
+        <td><span class="hl-green">-21 流出</span></td>
+        <td>2.07%</td>
+        <td>📈+0.19%，探63.20冲65.26收64.47（量比0.59缩量、成交9.93亿），主力+0.45亿净流入+增仓+4.57%（特大+0.24/大单+0.32亿）+散户-21.05流出。杠杆3.33%适度。获利盘58.4%。下方63.20(今低)/60.74(MA20)支撑，上方65.26(今高)/69.68(70%上沿)压力。</td>
+      </tr>
+      
+      <tr>
+        <td><strong>⑥</strong></td>
+        <td class="tl">中微公司</td>
+        <td>267.49</td>
+        <td class="down"><span class="hl-green">-1.30%</span></td>
+        <td class="up"><span class="hl-red">+4.70亿 ✅</span></td>
+        <td><span class="hl-red">-75 流出</span></td>
+        <td>2.14%</td>
+        <td>📉-1.30%，探263.51冲274.34收267.49（量比0.90缩量、成交54.01亿），主力+4.70亿净流入+增仓+8.71%（特大-0.69/大单-0.15亿）+散户-74.92流出。杠杆1.60%安全。获利盘44.4%。下方263.51(今低)/259.62(MA20)支撑，上方274.34(今高)/280.73(MA60)压力。</td>
+      </tr>
+      
+      <tr>
+        <td><strong>⑦</strong></td>
+        <td class="tl">惠科股份</td>
+        <td>14.84</td>
+        <td class="down"><span class="hl-green">-1.46%</span></td>
+        <td class="down"><span class="hl-green">-0.08亿 ❌</span></td>
+        <td><span class="hl-green">+24 流入</span></td>
+        <td>2.20%</td>
+        <td>📉-1.46%，探14.68冲15.00收14.84（量比0.50缩量、成交1.41亿），主力-0.08亿净流出+减仓-5.38%（特大-0.01/大单-0.07亿）+散户+24.10流入。杠杆8.37%极高危。获利盘21.3%。下方14.68(今低)/14.58(70%下沿)支撑，上方15.00(今高)/14.85(MA5)压力。</td>
+      </tr>
+      
+      <tr>
+        <td><strong>⑧</strong></td>
+        <td class="tl">兆易创新</td>
+        <td>222.38</td>
+        <td class="down"><span class="hl-green">-1.46%</span></td>
+        <td class="down"><span class="hl-green">-0.77亿 ❌</span></td>
+        <td><span class="hl-green">+55 流入</span></td>
+        <td>3.19%</td>
+        <td>📉-1.46%，探219.68冲226.85收222.38（量比0.55缩量、成交47.72亿），主力-0.77亿净流出+减仓-1.62%（特大-1.67/大单-2.19亿）+散户+54.78流入。杠杆8.26%极高危。获利盘29.2%。下方219.68(今低)/214.76(70%下沿)支撑，上方226.85(今高)/227.87(MA5)压力。</td>
+      </tr>
+      
+      <tr>
+        <td><strong>⑨</strong></td>
+        <td class="tl">兆易H股</td>
+        <td>14.35</td>
+        <td class="down"><span class="hl-green">-2.84%</span></td>
+        <td class="down"><span class="hl-green">-0.77亿 ❌</span></td>
+        <td><span class="hl-green">+55 流入</span></td>
+        <td>3.09%</td>
+        <td>📉-2.84%，探14.09冲14.90收14.35（量比0.56缩量、成交0.90亿），跌破全部均线，A/H同步走弱（主力/散户为A股口径参考）。下方14.09(今低)/13.60(测算支撑)支撑，上方14.90(今高)/14.79(MA5)压力。</td>
+      </tr>
+      
+      <tr>
+        <td><strong>⑩</strong></td>
+        <td class="tl">华阳国际</td>
+        <td>10.26</td>
+        <td class="down"><span class="hl-green">-2.84%</span></td>
+        <td class="down"><span class="hl-green">-0.02亿 ❌</span></td>
+        <td><span class="hl-green">+15 流入</span></td>
+        <td>3.89%</td>
+        <td>📉-2.84%，探10.12冲10.59收10.26（量比0.70缩量、成交0.61亿），主力-0.02亿净流出+减仓-2.97%（特大-0.02/大单-0.04亿）+散户+15.13流入。无两融。获利盘22.5%。下方10.12(今低)/10.15(70%下沿)支撑，上方10.59(今高)/10.46(MA5)压力。</td>
+      </tr>
+      
+    </tbody>
+  </table>
+  </div>
+
+  <!-- 逐只总结 -->
+  <div class="section-title"><span class="icon">📋</span> 逐只深度总结</div>
+
+  
+  <div class="data-grid" style="margin-bottom:4px;">
+    <div class="data-item" style="grid-column:1/-1;background:#f0f4ff;padding:8px 14px;">
+      <strong>📈</strong> <span style="font-weight:600;font-size:14px;">珂玛科技</span>
+      <span style="font-size:12px;color:var(--muted);"></span>
+      <span class="dir dir-up" style="margin-left:8px;font-size:11px;">+5.59%（站上MA5）</span>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">涨跌幅</div>
+      <div class="value "><span class="hl-red">+5.59%</span></div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">主力净额</div>
+      <div class="value ">+0.95亿🔴</div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">增仓</div>
+      <div class="value ">+10.06%🔴</div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">散户</div>
+      <div class="value ">-212🟢</div>
+    </div>
+    
+  </div>
+  <div class="judge-box up" style="margin-bottom:12px;font-size:13px;">
+    📈+5.59%，探66.50冲72.33收71.16（量比1.19平量、成交9.47亿），主力+0.95亿净流入+增仓+10.06%（特大+0.30/大单+0.61亿）+散户-212.34流出。杠杆3.36%适度。获利盘81.6%。下方66.50(今低)/65.10(MA20)支撑，上方72.33(今高)/73.02(MA60)压力。
+  </div>
+  
+  <div class="data-grid" style="margin-bottom:4px;">
+    <div class="data-item" style="grid-column:1/-1;background:#f0f4ff;padding:8px 14px;">
+      <strong>📈</strong> <span style="font-weight:600;font-size:14px;">长鑫科技</span>
+      <span style="font-size:12px;color:var(--muted);"></span>
+      <span class="dir dir-up" style="margin-left:8px;font-size:11px;">+2.51%（站上MA5）</span>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">涨跌幅</div>
+      <div class="value "><span class="hl-red">+2.51%</span></div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">主力净额</div>
+      <div class="value ">+15.50亿🔴</div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">增仓</div>
+      <div class="value ">+12.63%🔴</div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">散户</div>
+      <div class="value ">+17🔴</div>
+    </div>
+    
+  </div>
+  <div class="judge-box up" style="margin-bottom:12px;font-size:13px;">
+    📈+2.51%，探39.16冲41.33收40.90（量比1.00平量、成交122.69亿），主力+15.50亿净流入+增仓+12.63%（特大+8.31/大单+7.64亿）+散户+17.01流入。杠杆4.61%偏高。获利盘83.6%。下方39.16(今低)/37.86(MA20)支撑，上方41.33(今高)/44.60(MA60)压力。
+  </div>
+  
+  <div class="data-grid" style="margin-bottom:4px;">
+    <div class="data-item" style="grid-column:1/-1;background:#f0f4ff;padding:8px 14px;">
+      <strong>📈</strong> <span style="font-weight:600;font-size:14px;">澜起科技</span>
+      <span style="font-size:12px;color:var(--muted);"></span>
+      <span class="dir dir-up" style="margin-left:8px;font-size:11px;">+0.90%（失守MA5）</span>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">涨跌幅</div>
+      <div class="value "><span class="hl-red">+0.90%</span></div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">主力净额</div>
+      <div class="value ">+1.89亿🔴</div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">增仓</div>
+      <div class="value ">+5.32%🔴</div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">散户</div>
+      <div class="value ">-80🟢</div>
+    </div>
+    
+  </div>
+  <div class="judge-box up" style="margin-bottom:12px;font-size:13px;">
+    📈+0.90%，探142.05冲146.91收145.90（量比0.82缩量、成交35.56亿），主力+1.89亿净流入+增仓+5.32%（特大+0.02/大单+0.61亿）+散户-80.34流出。杠杆4.74%偏高。获利盘30.0%。下方142.05(今低)/135.36(70%下沿)支撑，上方146.91(今高)/146.09(MA5)压力。
+  </div>
+  
+  <div class="data-grid" style="margin-bottom:4px;">
+    <div class="data-item" style="grid-column:1/-1;background:#f0f4ff;padding:8px 14px;">
+      <strong>📈</strong> <span style="font-weight:600;font-size:14px;">大为股份</span>
+      <span style="font-size:12px;color:var(--muted);"></span>
+      <span class="dir dir-up" style="margin-left:8px;font-size:11px;">+0.83%（站上MA5）</span>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">涨跌幅</div>
+      <div class="value "><span class="hl-red">+0.83%</span></div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">主力净额</div>
+      <div class="value ">+0.07亿🔴</div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">增仓</div>
+      <div class="value ">+2.50%🔴</div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">散户</div>
+      <div class="value ">-8🟢</div>
+    </div>
+    
+  </div>
+  <div class="judge-box up" style="margin-bottom:12px;font-size:13px;">
+    📈+0.83%，探19.99冲20.81收20.53（量比0.76缩量、成交2.74亿），主力+0.07亿净流入+增仓+2.50%（特大+0.02/大单+0.03亿）+散户-7.93流出。杠杆2.73%适度。获利盘53.7%。下方19.99(今低)/19.50(70%下沿)支撑，上方20.81(今高)/23.19(MA60)压力。
+  </div>
+  
+  <div class="data-grid" style="margin-bottom:4px;">
+    <div class="data-item" style="grid-column:1/-1;background:#f0f4ff;padding:8px 14px;">
+      <strong>📈</strong> <span style="font-weight:600;font-size:14px;">鼎龙股份</span>
+      <span style="font-size:12px;color:var(--muted);"></span>
+      <span class="dir dir-up" style="margin-left:8px;font-size:11px;">+0.19%（失守MA5）</span>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">涨跌幅</div>
+      <div class="value "><span class="hl-red">+0.19%</span></div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">主力净额</div>
+      <div class="value ">+0.45亿🔴</div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">增仓</div>
+      <div class="value ">+4.57%🔴</div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">散户</div>
+      <div class="value ">-21🟢</div>
+    </div>
+    
+  </div>
+  <div class="judge-box up" style="margin-bottom:12px;font-size:13px;">
+    📈+0.19%，探63.20冲65.26收64.47（量比0.59缩量、成交9.93亿），主力+0.45亿净流入+增仓+4.57%（特大+0.24/大单+0.32亿）+散户-21.05流出。杠杆3.33%适度。获利盘58.4%。下方63.20(今低)/60.74(MA20)支撑，上方65.26(今高)/69.68(70%上沿)压力。
+  </div>
+  
+  <div class="data-grid" style="margin-bottom:4px;">
+    <div class="data-item" style="grid-column:1/-1;background:#f0f4ff;padding:8px 14px;">
+      <strong>📉</strong> <span style="font-weight:600;font-size:14px;">中微公司</span>
+      <span style="font-size:12px;color:var(--muted);"></span>
+      <span class="dir dir-down" style="margin-left:8px;font-size:11px;">-1.30%（失守MA5）</span>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">涨跌幅</div>
+      <div class="value "><span class="hl-green">-1.30%</span></div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">主力净额</div>
+      <div class="value ">+4.70亿🔴</div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">增仓</div>
+      <div class="value ">+8.71%🔴</div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">散户</div>
+      <div class="value ">-75🟢</div>
+    </div>
+    
+  </div>
+  <div class="judge-box down" style="margin-bottom:12px;font-size:13px;">
+    📉-1.30%，探263.51冲274.34收267.49（量比0.90缩量、成交54.01亿），主力+4.70亿净流入+增仓+8.71%（特大-0.69/大单-0.15亿）+散户-74.92流出。杠杆1.60%安全。获利盘44.4%。下方263.51(今低)/259.62(MA20)支撑，上方274.34(今高)/280.73(MA60)压力。
+  </div>
+  
+  <div class="data-grid" style="margin-bottom:4px;">
+    <div class="data-item" style="grid-column:1/-1;background:#f0f4ff;padding:8px 14px;">
+      <strong>📉</strong> <span style="font-weight:600;font-size:14px;">惠科股份</span>
+      <span style="font-size:12px;color:var(--muted);"></span>
+      <span class="dir dir-down" style="margin-left:8px;font-size:11px;">-1.46%（失守MA5）</span>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">涨跌幅</div>
+      <div class="value "><span class="hl-green">-1.46%</span></div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">主力净额</div>
+      <div class="value ">-0.08亿🟢</div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">减仓</div>
+      <div class="value ">-5.38%🟢</div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">散户</div>
+      <div class="value ">+24🔴</div>
+    </div>
+    
+  </div>
+  <div class="judge-box down" style="margin-bottom:12px;font-size:13px;">
+    📉-1.46%，探14.68冲15.00收14.84（量比0.50缩量、成交1.41亿），主力-0.08亿净流出+减仓-5.38%（特大-0.01/大单-0.07亿）+散户+24.10流入。杠杆8.37%极高危。获利盘21.3%。下方14.68(今低)/14.58(70%下沿)支撑，上方15.00(今高)/14.85(MA5)压力。
+  </div>
+  
+  <div class="data-grid" style="margin-bottom:4px;">
+    <div class="data-item" style="grid-column:1/-1;background:#f0f4ff;padding:8px 14px;">
+      <strong>📉</strong> <span style="font-weight:600;font-size:14px;">兆易创新</span>
+      <span style="font-size:12px;color:var(--muted);"></span>
+      <span class="dir dir-down" style="margin-left:8px;font-size:11px;">-1.46%（跌破全部均线）</span>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">涨跌幅</div>
+      <div class="value "><span class="hl-green">-1.46%</span></div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">主力净额</div>
+      <div class="value ">-0.77亿🟢</div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">减仓</div>
+      <div class="value ">-1.62%🟢</div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">散户</div>
+      <div class="value ">+55🔴</div>
+    </div>
+    
+  </div>
+  <div class="judge-box down" style="margin-bottom:12px;font-size:13px;">
+    📉-1.46%，探219.68冲226.85收222.38（量比0.55缩量、成交47.72亿），主力-0.77亿净流出+减仓-1.62%（特大-1.67/大单-2.19亿）+散户+54.78流入。杠杆8.26%极高危。获利盘29.2%。下方219.68(今低)/214.76(70%下沿)支撑，上方226.85(今高)/227.87(MA5)压力。
+  </div>
+  
+  <div class="data-grid" style="margin-bottom:4px;">
+    <div class="data-item" style="grid-column:1/-1;background:#f0f4ff;padding:8px 14px;">
+      <strong>📉</strong> <span style="font-weight:600;font-size:14px;">兆易H股</span>
+      <span style="font-size:12px;color:var(--muted);"></span>
+      <span class="dir dir-down" style="margin-left:8px;font-size:11px;">-2.84%（跌破全部均线）</span>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">涨跌幅</div>
+      <div class="value "><span class="hl-green">-2.84%</span></div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">主力净额</div>
+      <div class="value ">-0.77亿🟢</div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">减仓</div>
+      <div class="value ">-1.62%🟢</div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">散户</div>
+      <div class="value ">+55🔴</div>
+    </div>
+    
+  </div>
+  <div class="judge-box down" style="margin-bottom:12px;font-size:13px;">
+    📉-2.84%，探14.09冲14.90收14.35（量比0.56缩量、成交0.90亿），跌破全部均线，A/H同步走弱（主力/散户为A股口径参考）。下方14.09(今低)/13.60(测算支撑)支撑，上方14.90(今高)/14.79(MA5)压力。
+  </div>
+  
+  <div class="data-grid" style="margin-bottom:4px;">
+    <div class="data-item" style="grid-column:1/-1;background:#f0f4ff;padding:8px 14px;">
+      <strong>📉</strong> <span style="font-weight:600;font-size:14px;">华阳国际</span>
+      <span style="font-size:12px;color:var(--muted);"></span>
+      <span class="dir dir-down" style="margin-left:8px;font-size:11px;">-2.84%（跌破全部均线）</span>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">涨跌幅</div>
+      <div class="value "><span class="hl-green">-2.84%</span></div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">主力净额</div>
+      <div class="value ">-0.02亿🟢</div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">减仓</div>
+      <div class="value ">-2.97%🟢</div>
+    </div>
+    
+    <div class="data-item">
+      <div class="label">散户</div>
+      <div class="value ">+15🔴</div>
+    </div>
+    
+  </div>
+  <div class="judge-box down" style="margin-bottom:12px;font-size:13px;">
+    📉-2.84%，探10.12冲10.59收10.26（量比0.70缩量、成交0.61亿），主力-0.02亿净流出+减仓-2.97%（特大-0.02/大单-0.04亿）+散户+15.13流入。无两融。获利盘22.5%。下方10.12(今低)/10.15(70%下沿)支撑，上方10.59(今高)/10.46(MA5)压力。
+  </div>
+  
+
+  <!-- 关键位置表 -->
+  <div class="section-title"><span class="icon">🎯</span> 关键位置一览 · 下周二（7/14）关注</div>
+  <div class="table-wrap">
+  <table class="summary-table">
+    <thead>
+      <tr>
+        <th>股票</th><th>支撑位</th><th>压力位</th><th>关键均线</th><th>若破位</th><th>若守位</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td class="tl">珂玛科技</td>
+        <td class="hl-red">66.50(今低) / 65.10(MA20)</td>
+        <td>72.33(今高) / 73.02(MA60)</td>
+        <td>MA5 68.94 / MA10 67.15 / MA20 65.10 / MA30 64.87 / MA60 73.02</td>
+        <td>破66.50(今低)看65.10(MA20)</td>
+        <td>📈+5.59%，探66.50冲72.33收71.16（量比1.19平量、成交9.47亿），主力+0.95亿净流入+增仓+10.06%（特大+0.30/大单+0.61亿）+散户-212.34流出。杠杆3.36%适度。获利盘81.6%。</td>
+      </tr>
+      
+      <tr>
+        <td class="tl">长鑫科技</td>
+        <td class="hl-red">39.16(今低) / 37.86(MA20)</td>
+        <td>41.33(今高) / 44.60(MA60)</td>
+        <td>MA5 39.64 / MA10 38.64 / MA20 37.86 / MA30 39.06 / MA60 44.60</td>
+        <td>破39.16(今低)看37.86(MA20)</td>
+        <td>📈+2.51%，探39.16冲41.33收40.90（量比1.00平量、成交122.69亿），主力+15.50亿净流入+增仓+12.63%（特大+8.31/大单+7.64亿）+散户+17.01流入。杠杆4.61%偏高。获利盘83.6%。</td>
+      </tr>
+      
+      <tr>
+        <td class="tl">澜起科技</td>
+        <td class="hl-red">142.05(今低) / 135.36(70%下沿)</td>
+        <td>146.91(今高) / 146.09(MA5)</td>
+        <td>MA5 146.09 / MA10 146.09 / MA20 142.04 / MA30 147.65 / MA60 168.69</td>
+        <td>破142.05(今低)看135.36(70%下沿)</td>
+        <td>📈+0.90%，探142.05冲146.91收145.90（量比0.82缩量、成交35.56亿），主力+1.89亿净流入+增仓+5.32%（特大+0.02/大单+0.61亿）+散户-80.34流出。杠杆4.74%偏高。获利盘30.0%。</td>
+      </tr>
+      
+      <tr>
+        <td class="tl">大为股份</td>
+        <td class="hl-red">19.99(今低) / 19.50(70%下沿)</td>
+        <td>20.81(今高) / 23.19(MA60)</td>
+        <td>MA5 20.51 / MA10 20.03 / MA20 19.82 / MA30 20.25 / MA60 23.19</td>
+        <td>破19.99(今低)看19.50(70%下沿)</td>
+        <td>📈+0.83%，探19.99冲20.81收20.53（量比0.76缩量、成交2.74亿），主力+0.07亿净流入+增仓+2.50%（特大+0.02/大单+0.03亿）+散户-7.93流出。杠杆2.73%适度。获利盘53.7%。</td>
+      </tr>
+      
+      <tr>
+        <td class="tl">鼎龙股份</td>
+        <td class="hl-red">63.20(今低) / 60.74(MA20)</td>
+        <td>65.26(今高) / 69.68(70%上沿)</td>
+        <td>MA5 65.05 / MA10 63.78 / MA20 60.74 / MA30 60.21 / MA60 62.20</td>
+        <td>破63.20(今低)看60.74(MA20)</td>
+        <td>📈+0.19%，探63.20冲65.26收64.47（量比0.59缩量、成交9.93亿），主力+0.45亿净流入+增仓+4.57%（特大+0.24/大单+0.32亿）+散户-21.05流出。杠杆3.33%适度。获利盘58.4%。</td>
+      </tr>
+      
+      <tr>
+        <td class="tl">中微公司</td>
+        <td class="hl-red">263.51(今低) / 259.62(MA20)</td>
+        <td>274.34(今高) / 280.73(MA60)</td>
+        <td>MA5 273.50 / MA10 270.27 / MA20 259.62 / MA30 251.57 / MA60 280.73</td>
+        <td>破263.51(今低)看259.62(MA20)</td>
+        <td>📉-1.30%，探263.51冲274.34收267.49（量比0.90缩量、成交54.01亿），主力+4.70亿净流入+增仓+8.71%（特大-0.69/大单-0.15亿）+散户-74.92流出。杠杆1.60%安全。获利盘44.4%。</td>
+      </tr>
+      
+      <tr>
+        <td class="tl">惠科股份</td>
+        <td class="hl-red">14.68(今低) / 14.58(70%下沿)</td>
+        <td>15.00(今高) / 14.85(MA5)</td>
+        <td>MA5 14.85 / MA10 14.87 / MA20 15.05 / MA30 15.49 / MA60 17.65</td>
+        <td>破14.68(今低)看14.58(70%下沿)</td>
+        <td>📉-1.46%，探14.68冲15.00收14.84（量比0.50缩量、成交1.41亿），主力-0.08亿净流出+减仓-5.38%（特大-0.01/大单-0.07亿）+散户+24.10流入。杠杆8.37%极高危。获利盘21.3%。</td>
+      </tr>
+      
+      <tr>
+        <td class="tl">兆易创新</td>
+        <td class="hl-red">219.68(今低) / 214.76(70%下沿)</td>
+        <td>226.85(今高) / 227.87(MA5)</td>
+        <td>MA5 227.87 / MA10 228.19 / MA20 224.71 / MA30 235.35 / MA60 284.82</td>
+        <td>破219.68(今低)看214.76(70%下沿)</td>
+        <td>📉-1.46%，探219.68冲226.85收222.38（量比0.55缩量、成交47.72亿），主力-0.77亿净流出+减仓-1.62%（特大-1.67/大单-2.19亿）+散户+54.78流入。杠杆8.26%极高危。获利盘29.2%。</td>
+      </tr>
+      
+      <tr>
+        <td class="tl">兆易H股</td>
+        <td class="hl-red">14.09(今低) / 13.60(测算支撑)</td>
+        <td>14.90(今高) / 14.79(MA5)</td>
+        <td>MA5 14.79 / MA10 14.86 / MA20 15.43 / MA30 17.36 / MA60 20.62</td>
+        <td>破14.09(今低)看13.60(测算支撑)</td>
+        <td>📉-2.84%，探14.09冲14.90收14.35（量比0.56缩量、成交0.90亿），跌破全部均线，A/H同步走弱。</td>
+      </tr>
+      
+      <tr>
+        <td class="tl">华阳国际</td>
+        <td class="hl-red">10.12(今低) / 10.15(70%下沿)</td>
+        <td>10.59(今高) / 10.46(MA5)</td>
+        <td>MA5 10.46 / MA10 10.55 / MA20 10.86 / MA30 11.68 / MA60 12.30</td>
+        <td>破10.12(今低)看10.15(70%下沿)</td>
+        <td>📉-2.84%，探10.12冲10.59收10.26（量比0.70缩量、成交0.61亿），主力-0.02亿净流出+减仓-2.97%（特大-0.02/大单-0.04亿）+散户+15.13流入。无两融。获利盘22.5%。</td>
+      </tr>
+      
+    </tbody>
+  </table>
+  </div>
+
+  <!-- 综合策略 -->
+  <div class="section-title"><span class="icon">💡</span> 综合策略建议</div>
+  <div style="font-size:13px;line-height:1.9;padding:8px 12px;">
+    <strong>12/09 操作建议：大盘普跌、科创逆势——上证指数 3635.07 -0.12%、深证成指 10667.45 -0.94%、创业板指 2304.29 -1.35%、科创50 1381.00 +1.09%，本组4涨0平6跌（珂玛科技+5.59%、长鑫科技+2.51%、澜起科技+0.90%、大为股份+0.83%、鼎龙股份+0.19%；中微公司-1.30%、惠科股份-1.46%、兆易创新-1.46%、兆易H股-2.84%、华阳国际-2.84%）。操作纪律：回调中优先看主力资金真流向，价跌但主力大幅净流入的可逢低关注，价跌且主力大额流出的反弹减仓。</strong><br><br><strong>◼ 全局判断：全组4涨0平6跌。主力资金：长鑫科技+15.50亿、中微公司+4.70亿、澜起科技+1.89亿、珂玛科技+0.95亿、鼎龙股份+0.45亿、大为股份+0.07亿净流入；兆易创新-0.77亿、惠科股份-0.08亿、华阳国际-0.02亿净流出。散户珂玛科技-212、澜起科技-80、中微公司-75、鼎龙股份-21、大为股份-8流出；兆易创新+55、惠科股份+24、长鑫科技+17、华阳国际+15流入接盘。高杠杆品种（惠科股份8.37%、兆易创新8.26%、兆易H股8.26%、澜起科技4.74%、长鑫科技4.61%）回调中跌幅放大，严格控制仓位。</strong><br><br><strong>1. 📈 逆势上涨（关注能否延续）：</strong>珂玛科技（+5.59%，主力+0.95亿，平量，下方66.50/65.10支撑，上方72.33/73.02压力）；长鑫科技（+2.51%，主力+15.50亿，平量，下方39.16/37.86支撑，上方41.33/44.60压力）；澜起科技（+0.90%，主力+1.89亿，缩量，下方142.05/135.36支撑，上方146.91/146.09压力）；大为股份（+0.83%，主力+0.07亿，缩量，下方19.99/19.50支撑，上方20.81/23.19压力）；鼎龙股份（+0.19%，主力+0.45亿，缩量，下方63.20/60.74支撑，上方65.26/69.68压力）。<br><br><strong>2. ➖ 平盘观察：</strong>无。<br><br><strong>3. 🔴 下跌且主力流出（反弹减仓）：</strong>兆易创新（-1.46%，主力-0.77亿+减仓-1.62%，跌破全部均线，杠杆8.26%极高危）；惠科股份（-1.46%，主力-0.08亿+减仓-5.38%，杠杆8.37%极高危）；华阳国际（-2.84%，主力-0.02亿，跌破全部均线）。<br><br><strong>4. 💡 价跌资金入（可关注）：</strong>中微公司（-1.30%但主力+4.70亿净流入+增仓+8.71%，散户-74.92，杠杆1.60%安全，下方263.51/259.62支撑）。<br><br><strong>5. 📌 回调行情应对：</strong>1. 大盘普跌、科创逆势，资金向存储/设备集中；2. 主力大额流出+散户接盘的品种反弹即减；3. 价跌资金入的品种可在支撑位分批；4. 高杠杆品种优先减仓；5. 各票下方支撑：珂玛科技66.50、长鑫科技39.16、澜起科技142.05、大为股份19.99、鼎龙股份63.20、中微公司263.51、惠科股份14.68、兆易创新219.68、兆易H股14.09、华阳国际10.12，跌破相应支撑减仓。
+  </div>
+
+  <div style="font-size:11px;color:var(--muted);margin-top:16px;padding-top:12px;border-top:1px solid var(--border);text-align:center;">
+    免责声明：本总结基于公开行情数据生成，不构成投资建议 · 数据来源：同花顺问财 Level-2
+  </div>
+</div>
+
+<div class="footer">
+  <p>📊 本报告由 小艺 Claw 自动生成 · 数据来源：同花顺问财 · 仅供参考，不构成投资建议</p>
+  <p style="margin-top:4px;">分析框架：9模块（行情含均线系统/技术指标-MA5偏离+BOLL/主力资金/两融含融资态度/机构吸筹含股东人数+机构日期/动态估值/走势研判双视角+事件日历）</p>
+</div>
+
+</div>
+
+<script>
+document.querySelectorAll('.filter-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+    this.classList.add('active');
+    var filter = this.dataset.filter;
+    // 方向筛选映射到卡片 data-direction 实际值
+    var dirMap = {
+      'up': ['up'],
+      'warn': ['warn'],
+      'down': ['down']
+    };
+    var targetDirs = dirMap[filter] || [filter];
+    document.querySelectorAll('.card[data-direction]').forEach(function(card) {
+      if (filter === 'all') {
+        card.classList.remove('hidden');
+      } else if (filter === 'summary') {
+        card.classList.toggle('hidden', card.dataset.direction !== 'summary');
+      } else if (filter === 'daily-summary') {
+        card.classList.toggle('hidden', card.dataset.direction !== 'daily-summary');
+      } else {
+        card.classList.toggle('hidden', targetDirs.indexOf(card.dataset.direction) === -1);
+      }
+    });
+    document.querySelectorAll('.hr-sep').forEach(function(hr) {
+      var prev = hr.previousElementSibling;
+      while (prev && prev.classList && prev.classList.contains('hr-sep')) {
+        prev = prev.previousElementSibling;
+      }
+      if (filter === 'all') {
+        hr.classList.remove('hidden');
+      } else if (prev && prev.classList) {
+        hr.classList.toggle('hidden', prev.classList.contains('hidden'));
+      } else {
+        hr.classList.add('hidden');
+      }
+    });
+    // 点击方向筛选时，清空股票名称筛选状态
+    document.querySelectorAll('.filter-btn-sm').forEach(function(b) { b.classList.remove('active'); });
+  });
+});
+</script>
+
+<script>
+document.querySelectorAll('.filter-btn-sm').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn-sm').forEach(function(b) { b.classList.remove('active'); });
+    this.classList.add('active');
+    var stock = this.dataset.stock;
+    document.querySelectorAll('.card[data-direction]').forEach(function(card) {
+      card.classList.toggle('hidden', card.id !== stock);
+    });
+    document.querySelectorAll('.hr-sep').forEach(function(hr) {
+      var prev = hr.previousElementSibling;
+      while (prev && prev.classList && prev.classList.contains('hr-sep')) {
+        prev = prev.previousElementSibling;
+      }
+      if (prev && prev.classList) {
+        hr.classList.toggle('hidden', prev.classList.contains('hidden'));
+      } else {
+        hr.classList.add('hidden');
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>
